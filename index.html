@@ -2747,11 +2747,15 @@ darkMq.addEventListener("change", applyTheme);
    ========================================================= */
 let rate = store.get("rate") === "0.7" ? 0.7 : 0.9;
 let IDX = null;
-const idxReady = fetch("voices/index.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { IDX = j; }).catch(() => { IDX = { a: {}, b: {} }; $("#voiceNote").textContent = "The recorded voices didn't load, so this device's voice is used."; });
+// The sound files are normally in voices/. If they were uploaded next to this page instead, they are used from there.
+let FLAT = false;
+const getIndex = u => fetch(u, { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); });
+const packUrl = k => !FLAT ? "voices/" + k + ".mp3" : k === "a/spelling" ? "spelling%20(1).mp3" : k.slice(2) + ".mp3";
+const idxReady = getIndex("voices/index.json").catch(() => getIndex("index.json").then(j => { FLAT = true; return j; })).then(j => { IDX = j; }).catch(() => { IDX = { a: {}, b: {} }; $("#voiceNote").textContent = "The recorded voices didn't load, so this device's voice is used."; });
 const packs = {}, urls = {};
 function pack(v, p) {
   const k = v + "/" + p;
-  return packs[k] || (packs[k] = fetch("voices/" + k + ".mp3", { cache: "no-cache" }).then(r => { if (!r.ok || /text\/html/.test(r.headers.get("content-type") || "")) throw 0; $("#voiceNote").textContent = ""; return r.arrayBuffer(); }).catch(e => { delete packs[k]; $("#voiceNote").textContent = "The recorded voice didn't load. Check your internet connection and try again."; throw e; }));
+  return packs[k] || (packs[k] = fetch(packUrl(k), { cache: "no-cache" }).then(r => { if (!r.ok || /text\/html/.test(r.headers.get("content-type") || "")) throw 0; $("#voiceNote").textContent = ""; return r.arrayBuffer(); }).catch(e => { delete packs[k]; $("#voiceNote").textContent = "The recorded voice didn't load. Check your internet connection and try again."; throw e; }));
 }
 function findClip(text, prefer) {
   if (!IDX) return null;
