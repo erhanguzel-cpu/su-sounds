@@ -600,6 +600,16 @@ details.why { background: var(--focus-soft); border-radius: 16px; padding: 4px 1
 .guide .ex-mock .gaps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .guide .ex-mock .gaps > :only-child { grid-column: 1 / -1; }
 .rh-target .w { overflow-wrap: normal; } .ropt .pick .wd { font-size: clamp(16px, 4.7vw, 22px); overflow-wrap: normal; } .mod-head .ipa, .sw-what .ipa, h2 .ipa { white-space: nowrap; } #mpNext { min-height: 52px; font-size: 19px; }
 @media (max-width: 480px) { .ropts { grid-template-columns: 1fr; } }
+
+/* my progress */
+.pg-btn.on { background: #fff; color: #002776; } @media (min-width: 721px) { nav.tabs .pg-only { display: none; } }
+main > section#mod-progress:not(#mod-home) { max-width: 620px; margin-inline: auto; }
+.pg-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; justify-content: space-between; margin-bottom: 12px; } .pg-tools label { flex: 1 1 220px; font-weight: 700; } .pg-tools input { display: block; width: 100%; min-height: 46px; margin-top: 4px; padding: 8px 14px; border: 2px solid var(--grid); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-weight: 400; } .pg-week { display: flex; align-items: center; gap: 10px; } .pg-week .btn { min-width: 46px; justify-content: center; font-size: 22px; } .pg-week b { min-width: 6em; text-align: center; }
+#pgCard { gap: 12px; padding: 18px; } .pg-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; align-items: baseline; } .pg-top b { font: 800 22px/1.2 var(--f-display); overflow-wrap: anywhere; } .pg-top span { font-weight: 700; color: var(--muted); }
+.pg-figs { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; text-align: center; font-size: 15px; } .pg-figs b { display: block; font: 800 30px/1.1 var(--f-display); color: var(--primary); }
+.pg-bars { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; align-items: end; text-align: center; font-size: 13px; } .pg-bars span { display: block; font-weight: 700; min-height: 18px; } .pg-bars i { display: block; margin: 0 auto 4px; width: 70%; border-radius: 5px 5px 2px 2px; background: var(--line); } .pg-bars i.on { background: var(--su-orange); }
+.pg-tab { width: 100%; border-collapse: collapse; font-size: 16px; } .pg-tab th { font-size: 14px; text-align: right; color: var(--muted); padding: 2px 0; } .pg-tab th:first-child { text-align: left; } .pg-tab td { padding: 3px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 700; } .pg-tab td:first-child { text-align: left; } .pg-tab .an { display: flex; align-items: center; gap: 9px; } .pg-tab .bdg { width: 26px; height: 26px; border-radius: 7px; font-size: 12px; } .pg-tab .bdg svg { width: 15px; height: 15px; } .pg-tab .none td { color: var(--muted); font-weight: 400; }
+.pg-foot { margin: 0; font-size: 13px; color: var(--muted); } .pg-note { font-size: 16px; }
 </style>
 </head>
 <body>
@@ -618,6 +628,7 @@ details.why { background: var(--focus-soft); border-radius: 16px; padding: 4px 1
     <div class="settings" role="group" aria-label="Audio settings">
       <span class="speed" role="group" aria-label="Speed"><button type="button" data-rate="0.7">Slow</button><button type="button" data-rate="0.9">Normal</button></span>
       <button class="icon-btn" id="sfxBtn" type="button" aria-pressed="true" aria-label="Sound effects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg><span class="on">Effects on</span><span class="off">Effects off</span></button>
+      <button class="icon-btn pg-btn" id="pgBtn" type="button" data-go="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>My progress</button>
       <span class="voice-note" id="voiceNote"></span>
     </div>
   </div>
@@ -1489,6 +1500,14 @@ details.why { background: var(--focus-soft); border-radius: 16px; padding: 4px 1
       <p class="m0">Your recordings stay on this device and are deleted when you move on.</p>
       <p class="kbd" id="sayCount" style="margin:0;text-align:center"></p>
     </div>
+  </section>
+  <!-- ================= MY PROGRESS ================= -->
+  <section id="mod-progress" aria-label="My Progress" hidden>
+    <div class="mod-head"><h2>My Progress</h2><p class="muted">What you have practised on this device, week by week.</p></div>
+    <div class="pg-tools"><label for="pgName">Your name <input id="pgName" type="text" maxlength="60" autocomplete="off" placeholder="Name and surname"></label><div class="pg-week" id="pgWeek"></div></div>
+    <div class="card" id="pgCard"></div>
+    <div class="row" style="margin-top:14px"><button class="btn primary" type="button" id="pgCopy">Copy as text</button><button class="guideoff" type="button" id="pgDel">Delete my progress</button></div>
+    <p class="pg-note"><b>Your teacher asked for it?</b> Take a screenshot of the card above and upload it. Your progress stays only in this browser: nobody else can see it, and it is lost if you clear the browser or change your phone.</p>
   </section>
 </main>
 
@@ -3154,6 +3173,7 @@ function levelUp() {
 function gameOver() {
   D.running = false; cancelAnimationFrame(D.raf); clearTimers(); lockMode(false);
   const newBest = D.score > D.best;
+  if (D.score > 0) logRound("ed");
   if (newBest) { D.best = D.score; store.set("ed-best-drop", String(D.best)); }
   if (D.level > D.bestLvl) { D.bestLvl = D.level; store.set("ed-best-level", String(D.bestLvl)); }
   renderHud();
@@ -3283,7 +3303,7 @@ function complete(alone) {
     '<div class="row"><button class="btn primary" type="button" id="bNext">' + (B.i + 1 < ROUND ? "Next sentence" : "See results") + "</button></div></div>" });
   if (alone) { fx.good(); burstAt($("#edZone"), cssVar("--" + w.e)); }
   $("#bSay").onclick = ev => say(w.s, ev.currentTarget);
-  $("#bNext").onclick = () => { fx.click(); B.i++; if (B.i >= ROUND) { B.finished = true; renderBuild(); } else newSentence(); };
+  $("#bNext").onclick = () => { fx.click(); B.i++; if (B.i >= ROUND) { B.finished = true; logRound("ed"); renderBuild(); } else newSentence(); };
   $("#bNext").focus();
   playLater(() => say(w.s, $("#bSay")), 450);
 }
@@ -3347,7 +3367,7 @@ function pAnswer(e) {
 function pNext() {
   if (!pr.answered) return;
   fx.click(); pr.answered = false; pr.i++;
-  if (pr.i >= pr.list.length) { pr.finished = true; if (pr.score === pr.list.length) { fx.win(); confetti(); } }
+  if (pr.i >= pr.list.length) { pr.finished = true; logRound("ed", pr.score, pr.list.length); if (pr.score === pr.list.length) { fx.win(); confetti(); } }
   renderPractice(true);
 }
 function setMode(m) { pr.mode = m; $("#pModeRead").setAttribute("aria-pressed", String(m === "read")); $("#pModeEar").setAttribute("aria-pressed", String(m === "ear")); fx.click(); startPractice(m === "ear"); }
@@ -3536,7 +3556,7 @@ function mpNext() {
   if (!M.answered) return;
   fx.click(); M.i++;
   if (M.i >= M.list.length) {
-    M.finished = true; mpRender();
+    M.finished = true; logRound("pairs", M.correct, M.list.length); mpRender();
     if (M.list.length && M.correct === M.list.length) { fx.win(); confetti(); }
     announce("Session complete. " + M.correct + " of " + M.list.length + " correct.");
     focusNoScroll($("#mpAgain"));
@@ -3708,7 +3728,7 @@ function hpNext() {
   if (!H.checked) return;
   fx.click(); H.i++; H.checked = false; H.hinted = []; H.played = false;
   if (H.i >= H.list.length) {
-    H.finished = true; hpRender(false);
+    H.finished = true; logRound("homophones", H.found, H.possible); hpRender(false);
     if (H.possible && H.found === H.possible) { fx.win(); confetti(); }
     announce("Session complete. " + H.found + " of " + H.possible + " spellings found.");
     focusNoScroll($("#hpAgain"));
@@ -3835,7 +3855,7 @@ function wsNext() {
   if (!W.answered) return;
   fx.click(); W.i++; W.answered = false; W.chosen = null; W.played = false;
   if (W.i >= W.list.length) {
-    W.finished = true; wsRender(false);
+    W.finished = true; logRound("stress", W.correct, W.list.length); wsRender(false);
     if (W.list.length && W.correct === W.list.length) { fx.win(); confetti(); }
     announce("Session complete. " + W.correct + " of " + W.list.length + " correct.");
     focusNoScroll($("#wsAgain"));
@@ -4002,7 +4022,7 @@ function rh1Next() {
   if (!R1.answered) return;
   fx.click(); R1.i++; R1.answered = false; R1.played = false;
   if (R1.i >= R1.list.length) {
-    R1.finished = true; rhRender(false);
+    R1.finished = true; logRound("rhymes", R1.correct, R1.list.length); rhRender(false);
     if (R1.list.length && R1.correct === R1.list.length) { fx.win(); confetti(); }
     announce("Session complete. " + R1.correct + " of " + R1.list.length + " correct.");
     focusNoScroll($("#rh1Again"));
@@ -4107,7 +4127,7 @@ function rh2Next() {
   if (!R2.checked) return;
   fx.click(); R2.i++;
   if (R2.i >= R2.list.length) {
-    R2.finished = true; R2.checked = false; rhRender(false);
+    R2.finished = true; logRound("rhymes", R2.points, R2.possible); R2.checked = false; rhRender(false);
     if (R2.possible && R2.points === R2.possible) { fx.win(); confetti(); }
     announce("Session complete. " + R2.points + " of " + R2.possible + ".");
     focusNoScroll($("#rh2Again"));
@@ -4288,7 +4308,7 @@ function slNext() {
   if (!S.checked) return;
   fx.click(); S.i++;
   if (S.i >= S.list.length) {
-    S.finished = true; S.checked = false; slRender();
+    S.finished = true; logRound("silent", S.correct, S.list.length); S.checked = false; slRender();
     if (S.list.length && S.correct === S.list.length) { fx.win(); confetti(); }
     announce("Session complete. " + S.correct + " of " + S.list.length + " correct.");
     focusNoScroll($("#slAgain"));
@@ -4471,6 +4491,7 @@ function sdLevelUp() {
 function sdOver() {
   SD.running = false; cancelAnimationFrame(SD.raf); sdClearTimers(); sdLock(false);
   const newBest = SD.score > SD.best;
+  if (SD.score > 0) logRound("s");
   if (newBest) { SD.best = SD.score; store.set("s-best-drop", String(SD.best)); }
   if (SD.level > SD.bestLvl) { SD.bestLvl = SD.level; store.set("s-best-level", String(SD.bestLvl)); }
   sdHud();
@@ -4577,7 +4598,7 @@ function spAnswer(k) {
 function spNext() {
   if (!SP.answered) return;
   fx.click(); SP.answered = false; SP.i++;
-  if (SP.i >= SP.list.length) { SP.finished = true; if (SP.score === SP.list.length) { fx.win(); confetti(); } announce("Round complete. " + SP.score + " of " + SP.list.length + " correct."); }
+  if (SP.i >= SP.list.length) { SP.finished = true; logRound("s", SP.score, SP.list.length); if (SP.score === SP.list.length) { fx.win(); confetti(); } announce("Round complete. " + SP.score + " of " + SP.list.length + " correct."); }
   spRender(true);
 }
 function spSetMode(m) { SP.mode = m; $("#spModeRead").setAttribute("aria-pressed", String(m === "read")); $("#spModeEar").setAttribute("aria-pressed", String(m === "ear")); fx.click(); spStart(m === "ear"); }
@@ -4729,7 +4750,7 @@ function swNext() {
   if (!st.checked) return;
   fx.click(); st.i++; st.checked = false; st.sel = new Set(); st.played = false;
   if (st.i >= st.list.length) {
-    st.finished = true; swRender(false);
+    st.finished = true; logRound("schwa", st.correct, st.list.length); swRender(false);
     if (st.list.length && st.correct === st.list.length) { fx.win(); confetti(); }
     announce("Session complete. " + st.correct + " of " + st.list.length + " correct.");
     focusNoScroll($("#swAgain"));
@@ -4882,7 +4903,7 @@ function numAnswer(val) {
   announce((r.heard ? "Correct. " : "Not this time. ") + it.n);
   $("#nNext").onclick = numNext; focusNoScroll($("#nNext"));
 }
-function numNext() { fx.click(); N.i++; N.answered = false; N.played = false; if (N.i >= N.list.length) { N.done = true; if (N.score === N.list.length) { fx.win(); confetti(); } numRender(); focusNoScroll($("#nAgain")); } else { numRender(true); if (N.mode === "choose") focusNoScroll($("#nPlay")); } }
+function numNext() { fx.click(); N.i++; N.answered = false; N.played = false; if (N.i >= N.list.length) { N.done = true; logRound("numbers", N.score, N.list.length); if (N.score === N.list.length) { fx.win(); confetti(); } numRender(); focusNoScroll($("#nAgain")); } else { numRender(true); if (N.mode === "choose") focusNoScroll($("#nPlay")); } }
 
 /* =========================================================
    MODULE: SPELLING
@@ -4941,7 +4962,7 @@ function talkAnswer(val) {
   $("#sRes").innerHTML = '<div class="msg ' + (ok ? "ok" : "no") + '"><div class="verdict">' + (ok ? "Correct! Every letter." : "Almost. Check the red letters.") + '</div><div class="lets">' + alignLetters(t.a, v).map(x => { const add = x.extra ? '<button type="button" class="x" disabled>' + esc(x.extra) + "<small>extra</small></button>" : ""; if (!x.c) return add; const L = x.c.toUpperCase(), key = x.c === "." ? "[dot]" : x.c === "_" ? "[underscore]" : "[" + L + "]"; return add + '<button type="button" class="' + (x.ok ? "" : "x") + '" data-say="' + esc(key) + '" aria-label="Hear ' + esc(x.c) + '">' + esc(x.c) + (x.ok ? "" : "<small>" + (x.typed ? "you: " + esc(x.typed) : "missing") + "</small>") + "</button>"; }).join("") + "</div>" + (ok ? "" : "<p class='m0'>You typed <b>" + esc(v) + "</b>. Tap a letter to hear its name.</p>") + "<p class='m0'>" + esc(t.trap) + "</p>" + nextBtn() + "</div>";
   announce((ok ? "Correct. " : "Not quite. The answer is ") + t.a); $("#sNext").onclick = spellNext; focusNoScroll($("#sNext"));
 }
-function spellNext() { fx.click(); SP2.i++; SP2.answered = false; SP2.played = false; if (SP2.i >= SP2.list.length) { SP2.done = true; if (SP2.score === SP2.list.length) { fx.win(); confetti(); } spellRender(); focusNoScroll($("#sAgain")); } else spellRender(true); }
+function spellNext() { fx.click(); SP2.i++; SP2.answered = false; SP2.played = false; if (SP2.i >= SP2.list.length) { SP2.done = true; logRound("spelling", SP2.score, SP2.list.length); if (SP2.score === SP2.list.length) { fx.win(); confetti(); } spellRender(); focusNoScroll($("#sAgain")); } else spellRender(true); }
 
 /* =========================================================
    MODULE: SAY IT (record and compare). No score on purpose: the page never judges a student's pronunciation.
@@ -5035,7 +5056,7 @@ async function siRecord() {
 async function siTake(buf) {
   const v = buf && voiced(buf), res = $("#siRes"); SI.me = null;
   if (!v || v.pk < .012 || v.secs < .12 || v.pk < v.floor * 3) { res.innerHTML = '<div class="msg part"><div class="verdict">' + (v && v.pk >= .012 ? "Too much background noise" : "We couldn't hear you") + '</div><p class="m0">Move closer to the microphone' + (v && v.pk >= .012 ? " or find a quieter place" : "") + " and record again. There is nothing to compare yet.</p></div>"; return; }
-  SI.me = { buf, v }; SI.said++; $("#sayCount").textContent = plural(SI.said, "recording") + " so far";
+  SI.me = { buf, v }; SI.said++; logAnswer(); logRound("say"); $("#sayCount").textContent = plural(SI.said, "recording") + " so far";
   if (SI.partner) return siPartner();
   res.innerHTML = '<div style="display:grid;gap:14px"><button class="btn primary big" type="button" id="siCmp">' + SPK + 'Model, then me</button><div class="waves"><div id="siRowM"><b>Model</b><canvas id="wvM"></canvas><button class="btn spk" type="button" id="siM" aria-label="Hear the model">' + SPK + '</button></div><div id="siRowY"><b>You</b><canvas id="wvY"></canvas><button class="btn spk" type="button" id="siY" aria-label="Hear yourself">' + SPK + '</button></div></div><p class="big-q">' + esc(siT().q) + '</p><div class="row"><button class="btn good big" type="button" id="siYes">Yes, I hear it</button><button class="btn big" type="button" id="siNo">Not yet</button></div><div id="siTip"></div></div>';
   $("#siCmp").onclick = () => siPlay(["m", "y", "m", "y"]); $("#siM").onclick = () => siPlay(["m"]); $("#siY").onclick = () => siPlay(["y"]);
@@ -5109,19 +5130,74 @@ const TABS = [
 const badge = t => '<span class="bdg" style="--c:' + t[3] + '" aria-hidden="true">' + t[2] + "</span>";
 $("#mainTabs").innerHTML = TABS.map(t => '<button role="tab" type="button" id="tab-' + t[0] + '" data-mod="' + t[0] + '" aria-controls="mod-' + t[0] + '" aria-selected="false">' + badge(t) + "<span>" + t[1] + "</span></button>").join("");
 $("#heroWave").innerHTML = Array.from({ length: 30 }, (_, i) => { const e = [9, 18, 40, 64, 40, 16, 8, 14, 60, 118, 150, 132, 84, 40, 18, 10, 16, 30, 44, 26, 12, 22, 70, 104, 78, 44, 22, 12, 8, 6][i]; return '<rect x="' + (i * 14) + '" y="' + (85 - e / 2) + '" width="8" height="' + e + '" rx="4" fill="' + (i > 7 && i < 14 ? "#E37222" : "#8FB0F0") + '"/>'; }).join("");
+const PG_TAB = ["progress", "My Progress", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>', "#22773A", ""];
+TABS.push(PG_TAB);
+$("#mainTabs").insertAdjacentHTML("beforeend", '<button role="tab" type="button" id="tab-progress" class="pg-only" data-mod="progress" aria-controls="mod-progress" aria-selected="false">' + badge(PG_TAB) + "<span>My Progress</span></button>");
 function renderHome() {
   const best = { numbers: "num-best", spelling: "spell-best", pairs: "mp-best-acc", homophones: "hp-best", stress: "ws-best", rhymes: "rh-best-pairs", silent: "sl-best", schwa: "sw-best-words" };
-  $("#homeCards").innerHTML = TABS.slice(1).map(t => { const b = best[t[0]] ? getInt(best[t[0]], -1) : -1; return '<button class="mcard" type="button" data-go="' + t[0] + '">' + badge(t) + "<span><b>" + t[1] + '</b><span class="d">' + t[4] + "</span>" + (b >= 0 ? '<span class="bs">Your best: ' + b + "%</span>" : "") + "</span></button>"; }).join("");
+  $("#homeCards").innerHTML = TABS.filter(t => t[4]).map(t => { const b = best[t[0]] ? getInt(best[t[0]], -1) : -1; return '<button class="mcard" type="button" data-go="' + t[0] + '">' + badge(t) + "<span><b>" + t[1] + '</b><span class="d">' + t[4] + "</span>" + (b >= 0 ? '<span class="bs">Your best: ' + b + "%</span>" : "") + "</span></button>"; }).join("");
 }
+
+/* =========================================================
+   MY PROGRESS: kept only in this browser. Nothing is sent anywhere.
+   days["2026-12-29"] = {a: answers, s: seconds of practice, m: {activity: rounds}}; acts[activity] = best score in percent
+   ========================================================= */
+const PG = { week: 0, last: 0, sure: false };
+let LOG = null;
+const dayKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+function logRead() {
+  let o = null; try { o = JSON.parse(store.get("progress") || ""); } catch (e) {}
+  return o && typeof o === "object" && o.days && o.acts ? o : LOG || { days: {}, acts: {} };   // read each time: two tabs may be open
+}
+function logSave() { store.set("progress", JSON.stringify(LOG)); }
+function logToday() { LOG = logRead(); const k = dayKey(new Date()); return LOG.days[k] || (LOG.days[k] = { a: 0, s: 0, m: {} }); }
+// One answer. Time counts only between answers that are less than two minutes apart.
+function logAnswer() { const d = logToday(), t = Date.now(), gap = (t - PG.last) / 1000; d.a++; d.s = Math.round(d.s + (gap < 120 ? Math.min(gap, 60) : 5)); PG.last = t; logSave(); }
+function logRound(act, right, total) {
+  const d = logToday(); d.m[act] = (d.m[act] || 0) + 1;
+  if (total) LOG.acts[act] = Math.max(LOG.acts[act] || 0, Math.round(right / total * 100));
+  logSave();
+}
+["good", "bad"].forEach(k => { const f = fx[k]; fx[k] = x => { if (route.m !== "say") logAnswer(); f(x); }; });
+const PG_BEST = { numbers: "num-best", spelling: "spell-best", pairs: "mp-best-acc", homophones: "hp-best", stress: "ws-best", rhymes: "rh-best-pairs", silent: "sl-best", schwa: "sw-best-words" };
+function weekDays(back) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7 - 7 * back); return Array.from({ length: 7 }, (_, i) => { const x = new Date(d); x.setDate(d.getDate() + i); return x; }); }
+function pgData() {
+  LOG = logRead(); const days = weekDays(PG.week).map(d => ({ d, x: LOG.days[dayKey(d)] })), sum = f => days.reduce((n, y) => n + (y.x ? f(y.x) : 0), 0), fmt = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  return { days, range: fmt(days[0].d) + " – " + fmt(days[6].d), active: days.filter(y => y.x && (y.x.a || Object.keys(y.x.m).length)).length, mins: Math.round(sum(x => x.s) / 60), answers: sum(x => x.a), rounds: sum(x => Object.entries(x.m).reduce((n, e) => n + (e[0] === "say" ? 0 : e[1]), 0)),
+    acts: TABS.filter(t => t[4]).map(t => ({ id: t[0], t, n: sum(x => x.m[t[0]] || 0), best: Math.max(t[0] in LOG.acts ? LOG.acts[t[0]] : -1, PG_BEST[t[0]] ? getInt(PG_BEST[t[0]], -1) : -1) })) };
+}
+const pgStamp = () => new Date().toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+function pgRender() {
+  const p = pgData(), top = Math.max(10, ...p.days.map(y => y.x ? y.x.s / 60 : 0)), figs = [[p.active, p.active === 1 ? "day" : "days"], [p.mins, p.mins === 1 ? "minute" : "minutes"], [p.rounds, p.rounds === 1 ? "round" : "rounds"], [p.answers, p.answers === 1 ? "answer" : "answers"]];
+  $("#pgWeek").innerHTML = '<button class="btn" type="button" id="pgPrev" aria-label="Week before"' + (PG.week >= 25 ? " disabled" : "") + '>‹</button><b>' + (PG.week === 0 ? "This week" : PG.week === 1 ? "Last week" : p.range) + '</b><button class="btn" type="button" id="pgNew" aria-label="Week after"' + (PG.week ? "" : " disabled") + ">›</button>";
+  $("#pgPrev").onclick = () => { PG.week++; fx.click(); pgRender(); focusNoScroll($("#pgPrev")); }; $("#pgNew").onclick = () => { PG.week--; fx.click(); pgRender(); focusNoScroll($("#pgPrev")); };
+  $("#pgCard").innerHTML = '<div class="pg-top"><b>' + esc(store.get("pg-name") || "My progress") + "</b><span>" + esc(p.range) + "</span></div>" +
+    '<div class="pg-figs">' + figs.map(f => "<div><b>" + f[0] + "</b>" + f[1] + "</div>").join("") + "</div>" +
+    '<div class="pg-bars" role="img" aria-label="Minutes each day: ' + p.days.map(y => y.d.toLocaleDateString("en-GB", { weekday: "long" }) + " " + (y.x ? Math.round(y.x.s / 60) : 0)).join(", ") + '">' + p.days.map(y => { const m = y.x ? y.x.s / 60 : 0; return '<div><span>' + (m ? Math.max(1, Math.round(m)) : "") + '</span><i style="height:' + (m ? Math.max(5, m / top * 48) : 2) + 'px"' + (m ? ' class="on"' : "") + "></i>" + y.d.toLocaleDateString("en-GB", { weekday: "short" }) + "</div>"; }).join("") + "</div>" +
+    '<table class="pg-tab"><thead><tr><th>Activity</th><th>Rounds</th><th>Best ever</th></tr></thead><tbody>' + p.acts.map(a => "<tr" + (a.n ? "" : ' class="none"') + "><td><span class='an'>" + badge(a.t) + esc(a.t[1]) + "</span></td><td>" + (a.n || "–") + "</td><td>" + (a.id === "say" ? "" : a.best >= 0 ? a.best + "%" : "–") + "</td></tr>").join("") + "</tbody></table>" +
+    '<p class="pg-foot">SU Sounds · ' + esc(pgStamp()) + " · Say It counts recordings, not rounds</p>";
+}
+$("#pgName").value = store.get("pg-name") || "";
+$("#pgName").addEventListener("input", e => { store.set("pg-name", e.target.value.trim()); pgRender(); });
+$("#pgCopy").onclick = async e => {
+  const b = e.currentTarget, p = pgData(), txt = "SU Sounds progress" + (store.get("pg-name") ? ": " + store.get("pg-name") : "") + "\n" + p.range + "\nDays: " + p.active + " | Minutes: " + p.mins + " | Rounds: " + p.rounds + " | Answers: " + p.answers + "\n" + p.acts.filter(a => a.n).map(a => a.t[1] + ": " + (a.id === "say" ? plural(a.n, "recording") : plural(a.n, "round") + (a.best >= 0 ? ", best ever " + a.best + "%" : ""))).join("\n") + "\nCopied " + pgStamp();
+  try { await navigator.clipboard.writeText(txt); b.textContent = "Copied"; } catch (x) { b.textContent = "Copy didn't work. Take a screenshot"; }
+  setTimeout(() => { b.textContent = "Copy as text"; }, 2500);
+};
+$("#pgDel").onclick = e => {
+  const b = e.currentTarget; if (!PG.sure) { PG.sure = true; b.textContent = "Tap again to delete everything"; setTimeout(() => { PG.sure = false; b.textContent = "Delete my progress"; }, 4000); return; }
+  PG.sure = false; LOG = { days: {}, acts: {} }; logSave(); store.set("pg-name", ""); $("#pgName").value = "";
+  Object.values(PG_BEST).forEach(k => store.set(k, "")); b.textContent = "Deleted"; setTimeout(() => { b.textContent = "Delete my progress"; }, 2500); pgRender();
+};
 
 /* =========================================================
    ROUTER (main tabs + -ed sub-tabs, hash based)
    ========================================================= */
-const MODS = ["home", "numbers", "spelling", "say", "ed", "s", "pairs", "homophones", "stress", "rhymes", "silent", "schwa"];
+const MODS = ["home", "progress", "numbers", "spelling", "say", "ed", "s", "pairs", "homophones", "stress", "rhymes", "silent", "schwa"];
 const ED_SUBS = ["drop", "build", "practice", "rule", "words"];
 const S_SUBS = ["drop", "practice", "rule"];
 const SW_SUBS = ["learn", "practice"];
-const MOD_TITLES = { home: "Home", numbers: "Numbers", spelling: "Spelling", say: "Say It", ed: "-ed Endings", s: "-s Endings", pairs: "Minimal Pairs", homophones: "Homophones", stress: "Word Stress", rhymes: "Rhyming Words", silent: "Silent Letters", schwa: "Schwa" };
+const MOD_TITLES = { home: "Home", progress: "My Progress", numbers: "Numbers", spelling: "Spelling", say: "Say It", ed: "-ed Endings", s: "-s Endings", pairs: "Minimal Pairs", homophones: "Homophones", stress: "Word Stress", rhymes: "Rhyming Words", silent: "Silent Letters", schwa: "Schwa" };
 const route = { m: "home", s: "drop", ss: "drop", sw: "learn" };
 let booted = false;
 function parseHash() {
@@ -5179,6 +5255,8 @@ function applyRoute() {
   }
   document.title = (m === "home" ? "" : MOD_TITLES[m] + " · ") + "SU Sounds";
   if (m === "home") renderHome();
+  if (m === "progress") pgRender();
+  $("#pgBtn").classList.toggle("on", m === "progress");
   howtoSync();
   if (booted && m !== prevMod) { scrollTo(0, 0); partAuto(); }
   booted = true;
