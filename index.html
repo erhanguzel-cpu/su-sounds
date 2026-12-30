@@ -610,6 +610,9 @@ main > section#mod-progress:not(#mod-home) { max-width: 620px; margin-inline: au
 .pg-bars { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 6px; align-items: end; text-align: center; font-size: 13px; } .pg-bars span { display: block; font-weight: 700; min-height: 18px; } .pg-bars i { display: block; margin: 0 auto 4px; width: 70%; border-radius: 5px 5px 2px 2px; background: var(--line); } .pg-bars i.on { background: var(--su-orange); }
 .pg-tab { width: 100%; border-collapse: collapse; font-size: 16px; } .pg-tab th { font-size: 14px; text-align: right; color: var(--muted); padding: 2px 0; } .pg-tab th:first-child { text-align: left; } .pg-tab td { padding: 3px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 700; } .pg-tab td:first-child { text-align: left; } .pg-tab .an { display: flex; align-items: center; gap: 9px; } .pg-tab .bdg { width: 26px; height: 26px; border-radius: 7px; font-size: 12px; } .pg-tab .bdg svg { width: 15px; height: 15px; } .pg-tab .none td { color: var(--muted); font-weight: 400; }
 .pg-foot { margin: 0; font-size: 13px; color: var(--muted); } .pg-note { font-size: 16px; }
+
+.part { margin: 0; font-size: 17px; } .part b { margin-right: 6px; } .part span { font-weight: 700; color: var(--muted); }
+.barlab { font-weight: 700; font-size: 15px; align-self: center; }
 </style>
 </head>
 <body>
@@ -654,9 +657,8 @@ main > section#mod-progress:not(#mod-home) { max-width: 620px; margin-inline: au
   <section id="mod-numbers" role="tabpanel" aria-labelledby="tab-numbers" hidden>
     <div class="mod-head"><h2>Numbers</h2><p class="muted">14, 40, 400 or 4,000? Hear a number in a sentence and catch it.</p></div>
     <div class="two">
-      <details class="howto" data-howto="numbers"><summary>How to play</summary><div class="howto-body"><p>Listen to a sentence and catch the number.</p><ol><li>Press the big speaker.</li><li><b>Choose</b> the number, <b>type</b> it, or <b>write it in words</b>.</li><li>Check the answer. Tap the numbers to compare their sounds.</li></ol><div class="ex-box"><p class="eyebrow">Example</p><div class="ex-mock" aria-hidden="true"><div class="mock-row"><b>My seat number is ___.</b></div><div class="opts"><span class="opt right"><span class="w">14</span></span><span class="opt"><span class="w">40</span></span></div></div><p>You hear four-<b>TEEN</b>. The end is strong, so tap <b>14</b>. In <b>FOR</b>-ty, the start is strong.</p><div class="row"><button class="btn small" type="button" data-say="My seat number is {14}.">Hear the example</button><button class="btn small" type="button" data-say="{14}|{40}">14, then 40</button></div></div></div></details>
+      <details class="howto" data-howto="numbers"><summary>How to play</summary><div class="howto-body"><p>Listen to a sentence and catch the number. One round has 20 questions in four short parts.</p><ol><li>Press the big speaker.</li><li><b>Choose</b> the number, <b>type</b> it, or <b>write it in words</b>.</li><li>Check the answer. Tap the numbers to compare their sounds.</li></ol><div class="ex-box"><p class="eyebrow">Example</p><div class="ex-mock" aria-hidden="true"><div class="mock-row"><b>My seat number is ___.</b></div><div class="opts"><span class="opt right"><span class="w">14</span></span><span class="opt"><span class="w">40</span></span></div></div><p>You hear four-<b>TEEN</b>. The end is strong, so tap <b>14</b>. In <b>FOR</b>-ty, the start is strong.</p><div class="row"><button class="btn small" type="button" data-say="My seat number is {14}.">Hear the example</button><button class="btn small" type="button" data-say="{14}|{40}">14, then 40</button></div></div></div></details>
       <div class="actbar" id="numBar"></div>
-      <div class="row" id="numLev" role="group" aria-label="Number set"></div>
       <div class="card" id="numCard"></div>
     </div>
   </section>
@@ -665,8 +667,7 @@ main > section#mod-progress:not(#mod-home) { max-width: 620px; margin-inline: au
   <section id="mod-spelling" role="tabpanel" aria-labelledby="tab-spelling" hidden>
     <div class="mod-head"><h2>Spelling</h2><p class="muted">“Let me spell that for you.” Listen and write it down, letter by letter.</p></div>
     <div class="two">
-      <details class="howto" data-howto="spelling"><summary>How to play</summary><div class="howto-body"><p>Listen to someone spell a word and type every letter.</p><ol><li>Press the big speaker. You hear a short conversation.</li><li>Type the letters you hear, then press <b>Check</b>.</li><li>Tap any letter to hear it again.</li></ol><div class="ex-box"><p class="eyebrow">Example</p><div class="ex-mock" aria-hidden="true"><div class="mock-row">“Let me spell that for you: S, M, I, T, H.”</div><div class="gaps"><div class="gap ok"><span class="mock-input">Smith</span><span class="st">✓ Correct</span></div></div></div><p>You hear five letters. Type <b>Smith</b>. In emails, <b>.</b> is “dot” and <b>_</b> is “underscore”. Letters feel hard? Choose <b>Tricky letters</b> first.</p><div class="row"><button class="btn small" type="button" data-say="[S]|[M]|[I]|[T]|[H]">Hear the example</button></div></div></div></details>
-      <div class="actbar" id="spellBar"></div>
+      <details class="howto" data-howto="spelling"><summary>How to play</summary><div class="howto-body"><p>Listen to someone spell a word and type every letter.</p><ol><li>Press the big speaker. You hear a short conversation.</li><li>Type the letters you hear, then press <b>Check</b>.</li><li>Tap any letter to hear it again.</li></ol><div class="ex-box"><p class="eyebrow">Example</p><div class="ex-mock" aria-hidden="true"><div class="mock-row">“Let me spell that for you: S, M, I, T, H.”</div><div class="gaps"><div class="gap ok"><span class="mock-input">Smith</span><span class="st">✓ Correct</span></div></div></div><p>You hear five letters. Type <b>Smith</b>. In emails, <b>.</b> is “dot” and <b>_</b> is “underscore”. The last eight questions practise tricky letters, such as G and J.</p><div class="row"><button class="btn small" type="button" data-say="[S]|[M]|[I]|[T]|[H]">Hear the example</button></div></div></div></details>
       <div class="card" id="sCard2"></div>
     </div>
   </section>
@@ -716,7 +717,7 @@ main > section#mod-progress:not(#mod-home) { max-width: 620px; margin-inline: au
             <span class="combo" id="hComboWrap"><span class="lab">Combo</span><b id="hCombo">×1</b></span>
           </div>
           <div class="row">
-            <span class="hearts" id="hHearts" role="img" aria-label="3 lives left"><span>♥</span><span>♥</span><span>♥</span></span>
+            <button class="btn small" id="dFin" type="button" disabled>Finish</button>
             <button class="btn small" id="pauseBtn" type="button" disabled>Pause</button>
           </div>
         </div>
@@ -955,7 +956,7 @@ main > section#mod-progress:not(#mod-home) { max-width: 620px; margin-inline: au
             <span class="combo" id="sHComboWrap"><span class="lab">Combo</span><b id="sHCombo">×1</b></span>
           </div>
           <div class="row">
-            <span class="hearts" id="sHHearts" role="img" aria-label="3 lives left"><span>♥</span><span>♥</span><span>♥</span></span>
+            <button class="btn small" id="sdFin" type="button" disabled>Finish</button>
             <button class="btn small" id="sPauseBtn" type="button" disabled>Pause</button>
           </div>
         </div>
@@ -2621,8 +2622,10 @@ window.SU_NUM = {
   ]
 };
 window.SU_SPELL = {
+  parts: ["Let me spell that", "Tricky letters"],
   // Letters that Turkish speakers often mix up
-  sets: [["A", "E", "I"], ["G", "J"], ["C", "S"], ["V", "W"], ["Y", "I", "U"], ["K", "Q"], ["H", "A"], ["E", "I", "Y"], ["B", "P", "V"], ["C", "Z", "S"], ["A", "R"], ["M", "N"]],
+  sets: [["A", "E", "I"], ["G", "J"], ["C", "S"], ["V", "W"], ["Y", "I", "U"], ["K", "Q"], ["H", "A"], ["E", "I", "Y"], ["B", "P", "V"], ["C", "Z", "S"], ["A", "R"], ["M", "N"],
+    ["B", "D", "P"], ["D", "T"], ["F", "S", "X"], ["J", "K", "A"], ["G", "C", "Z"], ["L", "M", "N"], ["U", "O"], ["Q", "U"], ["R", "I", "Y"], ["P", "T", "B"], ["W", "U", "V"], ["H", "X", "S"], ["G", "D"], ["E", "A", "H"]],
   // q: speaker A. i: speaker B before the spelling. a: what is spelled. x: shown after the box (not typed).
   talks: [
     { ctx: "Student office", q: "What's your surname?", i: "It's Whitely.", a: "Whitely", trap: "W is 'double u'. H is 'aitch'. Y is 'why'." },
@@ -2642,6 +2645,116 @@ window.SU_SPELL = {
   ],
   names: { A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "eff", G: "jee", H: "aitch", I: "eye", J: "jay", K: "kay", L: "ell", M: "em", N: "en", O: "oh", P: "pee", Q: "cue", R: "are", S: "ess", T: "tee", U: "you", V: "vee", W: "double u", X: "ex", Y: "why", Z: "zee" }
 };
+window.SU_SPELL.talks.push(
+  {"ctx": "Student office", "q": "What's your surname?", "i": "It's Harvey.", "a": "Harvey", "trap": "H is 'aitch', V is 'vee', and Y is 'why'."},
+  {"ctx": "Student office", "q": "What's your surname?", "i": "It's Jennings.", "a": "Jennings", "trap": "J is 'jay', G is 'jee'. There is a double N."},
+  {"ctx": "Student office", "q": "What's your family name?", "i": "Griffiths.", "a": "Griffiths", "trap": "G is 'jee', I is 'eye'. There is a double F."},
+  {"ctx": "Student office", "q": "What's your family name?", "i": "It's Hughes.", "a": "Hughes", "trap": "You hear 'hyooz', but there is a silent G and H."},
+  {"ctx": "Phone call", "q": "Who's calling, please?", "i": "This is Mr. Wright.", "a": "Wright", "trap": "The W is silent. Then R, I, G, H, T."},
+  {"ctx": "Phone call", "q": "Who's calling, please?", "i": "It's Mrs. Quigley.", "a": "Quigley", "trap": "Q is 'cue', G is 'jee'. It ends in E, Y."},
+  {"ctx": "Phone call", "q": "Can I have your name?", "i": "Sure. It's Yardley.", "a": "Yardley", "trap": "Y is 'why', A is 'ay', R is 'are'. It ends in E, Y."},
+  {"ctx": "Hotel check-in", "q": "Your name, please?", "i": "Hayes.", "a": "Hayes", "trap": "H is 'aitch', A is 'ay', Y is 'why', E is 'ee'."},
+  {"ctx": "Hotel check-in", "q": "Your name, please?", "i": "Vaughn.", "a": "Vaughn", "trap": "The G and H are silent. V is 'vee'."},
+  {"ctx": "Hotel check-in", "q": "Can I have your name?", "i": "It's Weaver.", "a": "Weaver", "trap": "W is 'double u', V is 'vee'. E, A in the middle."},
+  {"ctx": "Doctor's office", "q": "What's the patient's name?", "i": "It's Zachary.", "a": "Zachary", "trap": "Z is 'zee', C is 'see', H is 'aitch'. The H is silent."},
+  {"ctx": "Doctor's office", "q": "What's the patient's name?", "i": "Isaac.", "a": "Isaac", "trap": "I is 'eye'. There is a double A."},
+  {"ctx": "Doctor's office", "q": "What's your first name?", "i": "It's Aaron.", "a": "Aaron", "trap": "It starts with a double A."},
+  {"ctx": "Doctor's office", "q": "What's your first name?", "i": "Eileen.", "a": "Eileen", "trap": "E, I at the start, then a double E."},
+  {"ctx": "Club sign-up", "q": "What's your first name?", "i": "It's Yvonne.", "a": "Yvonne", "trap": "Y is 'why', V is 'vee'. There is a double N."},
+  {"ctx": "Club sign-up", "q": "What's your first name?", "i": "Matthew.", "a": "Matthew", "trap": "There is a double T. It ends in E, W."},
+  {"ctx": "Club sign-up", "q": "And your friend's name?", "i": "She's called Heather.", "a": "Heather", "trap": "H comes twice. E, A in the middle."},
+  {"ctx": "Club sign-up", "q": "And your friend's name?", "i": "His name is Geoffrey.", "a": "Geoffrey", "trap": "You hear 'Jeffrey', but it starts with G, E, O. There is a double F."},
+  {"ctx": "Library desk", "q": "Who is the card for?", "i": "It's for Rebecca.", "a": "Rebecca", "trap": "There is a double C. E is 'ee', A is 'ay'."},
+  {"ctx": "Library desk", "q": "Who is the card for?", "i": "Mr. Phillips.", "a": "Phillips", "trap": "P, H sounds like F. There is a double L."},
+  {"ctx": "Library desk", "q": "Who wrote the book?", "i": "Someone called Kingsley.", "a": "Kingsley", "trap": "K is 'kay', I is 'eye', G is 'jee'. It ends in E, Y."},
+  {"ctx": "Library desk", "q": "Who wrote the book?", "i": "Her name is Beatrice.", "a": "Beatrice", "trap": "E is 'ee', A is 'ay', I is 'eye'. It ends in C, E."},
+  {"ctx": "New teacher", "q": "What's the teacher's name?", "i": "Ms. Hawkins.", "a": "Hawkins", "trap": "H is 'aitch', A is 'ay', W is 'double u', K is 'kay'."},
+  {"ctx": "New teacher", "q": "What's the teacher's name?", "i": "Mr. Ferguson.", "a": "Ferguson", "trap": "F, E, R at the start. G is 'jee', U is 'you'."},
+  {"ctx": "New teacher", "q": "Who teaches this class?", "i": "Professor Wyatt.", "a": "Wyatt", "trap": "W is 'double u', Y is 'why'. There is a double T."},
+  {"ctx": "New teacher", "q": "Who teaches this class?", "i": "Dr. Gregory.", "a": "Gregory", "trap": "G is 'jee', and it comes twice. E is 'ee'."},
+  {"ctx": "Restaurant booking", "q": "What name is the table under?", "i": "It's under Joyce.", "a": "Joyce", "trap": "J is 'jay', Y is 'why', C is 'see'."},
+  {"ctx": "Restaurant booking", "q": "What name is the table under?", "i": "Jacqueline.", "a": "Jacqueline", "trap": "J is 'jay', then A, C, Q, U. It ends in I, N, E."},
+  {"ctx": "Restaurant booking", "q": "Can I have your name?", "i": "Of course. It's Sawyer.", "a": "Sawyer", "trap": "A is 'ay', W is 'double u', Y is 'why', E is 'ee'."},
+  {"ctx": "Taxi", "q": "Which street, please?", "i": "Greenwich Street.", "a": "Greenwich", "trap": "You hear 'grenich', but there is a silent W. There is a double E."},
+  {"ctx": "Taxi", "q": "Which street, please?", "i": "Hawthorne Street.", "a": "Hawthorne", "trap": "H comes twice. There is an E at the end."},
+  {"ctx": "Taxi", "q": "Where are you going?", "i": "To Juniper Avenue.", "a": "Juniper", "trap": "J is 'jay', U is 'you', I is 'eye', E is 'ee'."},
+  {"ctx": "Taxi", "q": "Where are you going?", "i": "To Gloucester Road.", "a": "Gloucester", "trap": "You hear 'gloster', but C and E are in the middle."},
+  {"ctx": "Parcel delivery", "q": "What's the address?", "i": "Twelve Jersey Street.", "a": "Jersey", "trap": "J is 'jay', E is 'ee'. It ends in E, Y."},
+  {"ctx": "Parcel delivery", "q": "What's the address?", "i": "Six Wheeler Road.", "a": "Wheeler", "trap": "W is 'double u', then H. There is a double E."},
+  {"ctx": "Parcel delivery", "q": "Which city is it going to?", "i": "It's going to Leicester.", "a": "Leicester", "trap": "You hear 'lester', but I and C, E are there too."},
+  {"ctx": "Parcel delivery", "q": "Which city is it going to?", "i": "Cincinnati.", "a": "Cincinnati", "trap": "C, I, N comes first. Then one C and a double N."},
+  {"ctx": "Travel plans", "q": "Where were you born?", "i": "In Edinburgh.", "a": "Edinburgh", "trap": "It ends in B, U, R, G, H."},
+  {"ctx": "Travel plans", "q": "Where were you born?", "i": "In Massachusetts.", "a": "Massachusetts", "trap": "There is one double S. Then there is one S, and it ends in double T, S."},
+  {"ctx": "Travel plans", "q": "Where are you staying?", "i": "In Tennessee.", "a": "Tennessee", "trap": "Three doubles: double N, double S and double E."},
+  {"ctx": "Travel plans", "q": "Where are you staying?", "i": "In Mississippi.", "a": "Mississippi", "trap": "Three doubles: double S twice, then double P."},
+  {"ctx": "Travel plans", "q": "Where does the train stop?", "i": "It stops at Winchester.", "a": "Winchester", "trap": "W is 'double u', I is 'eye', C is 'see', H is 'aitch'."},
+  {"ctx": "Travel plans", "q": "Where does the train stop?", "i": "At Cambridge.", "a": "Cambridge", "trap": "C is 'see'. It ends in D, G, E."},
+  {"ctx": "Travel plans", "q": "Which city did you visit?", "i": "Philadelphia.", "a": "Philadelphia", "trap": "P, H comes twice. It sounds like F."},
+  {"ctx": "Travel plans", "q": "Which city did you visit?", "i": "We went to Pittsburgh.", "a": "Pittsburgh", "trap": "There is a double T. It ends in G, H."},
+  {"ctx": "Travel plans", "q": "Which country is she from?", "i": "She's from Kyrgyzstan.", "a": "Kyrgyzstan", "trap": "K is 'kay', G is 'jee'. Y comes twice, and there is no I."},
+  {"ctx": "Travel plans", "q": "Which country is she from?", "i": "The Philippines.", "a": "Philippines", "trap": "One L and a double P. P, H sounds like F."},
+  {"ctx": "Travel plans", "q": "Which country is he from?", "i": "He's from Zimbabwe.", "a": "Zimbabwe", "trap": "Z is 'zee', B is 'bee', W is 'double u', E is 'ee'."},
+  {"ctx": "Airport", "q": "What's your booking code?", "i": "I have it here.", "a": "GVJWEK", "trap": "G is 'jee', J is 'jay'. V is 'vee', W is 'double u'."},
+  {"ctx": "Airport", "q": "What's your booking code?", "i": "It's on my phone.", "a": "AEIRYH", "trap": "A is 'ay', E is 'ee', I is 'eye'. R is 'are', Y is 'why'."},
+  {"ctx": "Airport", "q": "Do you have a booking code?", "i": "Yes, I do.", "a": "QKUCSZ", "trap": "Q is 'cue', K is 'kay'. C is 'see', Z is 'zee'."},
+  {"ctx": "Airport", "q": "Do you have a booking code?", "i": "Yes. Just a second.", "a": "YIJGAE", "trap": "Y is 'why', I is 'eye'. J is 'jay', G is 'jee'."},
+  {"ctx": "Computer lab", "q": "What's the Wi-Fi code?", "i": "It's on the board.", "a": "BVPWDT", "trap": "B is 'bee', V is 'vee', P is 'pee'. D is 'dee', T is 'tee'."},
+  {"ctx": "Computer lab", "q": "What's the Wi-Fi code?", "i": "I wrote it down.", "a": "HAKJXE", "trap": "H is 'aitch', A is 'ay'. K is 'kay', J is 'jay'."},
+  {"ctx": "Computer lab", "q": "What's the class code?", "i": "It's a short one.", "a": "RIEAGQ", "trap": "R is 'are', A is 'ay'. I is 'eye', E is 'ee'."},
+  {"ctx": "Computer lab", "q": "What's the class code?", "i": "Here it is.", "a": "MNFSXU", "trap": "M is 'em', N is 'en'. F is 'eff', S is 'ess', X is 'ex'."},
+  {"ctx": "Club sign-up", "q": "What's your email address?", "i": "It's my first name and surname.", "a": "jane.wiley", "trap": "J is 'jay', W is 'double u', Y is 'why'. A full stop in an email is 'dot'.", "x": "@example.com"},
+  {"ctx": "Club sign-up", "q": "What's your email address?", "i": "It's quite short.", "a": "h.reeves", "trap": "H is 'aitch', R is 'are'. There is a double E.", "x": "@example.com"},
+  {"ctx": "Job fair", "q": "Can I email you?", "i": "Yes, please do.", "a": "kevin_gray", "trap": "The low line is 'underscore'. K is 'kay', G is 'jee', A is 'ay'.", "x": "@example.com"},
+  {"ctx": "Job fair", "q": "Can I email you?", "i": "Of course.", "a": "vicky.hill", "trap": "V is 'vee', C is 'see', K is 'kay'. There is a double L.", "x": "@example.org"},
+  {"ctx": "Job fair", "q": "What's your work email?", "i": "It's easy.", "a": "a_whitaker", "trap": "A is 'ay'. The low line is 'underscore'. W is 'double u'.", "x": "@example.com"},
+  {"ctx": "Job fair", "q": "What's your work email?", "i": "It's my full name.", "a": "george.quinn", "trap": "G is 'jee', Q is 'cue'. There is a double N.", "x": "@example.com"},
+  {"ctx": "Group project", "q": "Where do I send the slides?", "i": "To my home email.", "a": "yusuf.w", "trap": "Y is 'why', U is 'you', W is 'double u'.", "x": "@example.com"},
+  {"ctx": "Group project", "q": "Where do I send the slides?", "i": "Send them to Judy.", "a": "judy_cage", "trap": "J is 'jay', G is 'jee'. The low line is 'underscore'.", "x": "@example.org"},
+  {"ctx": "Housing office", "q": "What's your email?", "i": "It's my surname.", "a": "c.ziegler", "trap": "C is 'see', Z is 'zee'. I comes before E.", "x": "@example.com"},
+  {"ctx": "Housing office", "q": "What's your email?", "i": "I use this one.", "a": "ivy.james", "trap": "I is 'eye', V is 'vee', Y is 'why'. J is 'jay', A is 'ay'.", "x": "@example.com"},
+  {"ctx": "Help desk", "q": "Which email did you use?", "i": "My old one.", "a": "quiz_king", "trap": "Q is 'cue', K is 'kay'. The low line is 'underscore'.", "x": "@example.com"},
+  {"ctx": "Help desk", "q": "Which email did you use?", "i": "The one for school.", "a": "w.hayward", "trap": "W is 'double u', and it comes twice. Y is 'why'.", "x": "@example.org"},
+  {"ctx": "Writing class", "q": "Which word is wrong?", "i": "This one. Necessary.", "a": "necessary", "trap": "One C and a double S."},
+  {"ctx": "Writing class", "q": "Which word is wrong?", "i": "It's the word separate.", "a": "separate", "trap": "S, E, P, then A, R, A. There is an A in the middle."},
+  {"ctx": "Writing class", "q": "How do you write that?", "i": "Definitely?", "a": "definitely", "trap": "There is no A. It is F, I, N, I, T, E."},
+  {"ctx": "Writing class", "q": "How do you write that?", "i": "Occurrence?", "a": "occurrence", "trap": "Double C, double R, and then E, N, C, E."},
+  {"ctx": "Writing class", "q": "What's the key word?", "i": "It's environment.", "a": "environment", "trap": "Don't miss the N before M."},
+  {"ctx": "Writing class", "q": "What's the key word?", "i": "Government.", "a": "government", "trap": "Don't miss the N before M."},
+  {"ctx": "Writing class", "q": "What did you look up?", "i": "The word embarrassed.", "a": "embarrassed", "trap": "Double R and double S."},
+  {"ctx": "Writing class", "q": "What did you look up?", "i": "The word privilege.", "a": "privilege", "trap": "I comes twice, then E twice. There is no D."},
+  {"ctx": "Writing class", "q": "What are we learning today?", "i": "Pronunciation.", "a": "pronunciation", "trap": "It is N, U, N in the middle. It isn't N, O, U, N."},
+  {"ctx": "Writing class", "q": "What goes on the last page?", "i": "The bibliography.", "a": "bibliography", "trap": "I is 'eye'. It ends in G, R, A, P, H, Y."},
+  {"ctx": "Science class", "q": "What do we write first?", "i": "The word temperature.", "a": "temperature", "trap": "Don't miss the E and the R after P."},
+  {"ctx": "Science class", "q": "Where do we meet?", "i": "In the laboratory.", "a": "laboratory", "trap": "A comes twice, O comes twice. B is 'bee'."},
+  {"ctx": "Science class", "q": "What kind of lines are they?", "i": "They're parallel.", "a": "parallel", "trap": "One R, a double L, then one L."},
+  {"ctx": "Science class", "q": "What's in the tube?", "i": "It's a vacuum.", "a": "vacuum", "trap": "One C and a double U."},
+  {"ctx": "Research class", "q": "What are you studying?", "i": "Psychology.", "a": "psychology", "trap": "The P is silent. C, H sounds like K."},
+  {"ctx": "Research class", "q": "What are you studying?", "i": "Archaeology.", "a": "archaeology", "trap": "A, E comes after C, H."},
+  {"ctx": "Research class", "q": "What's your topic?", "i": "It's about hierarchy.", "a": "hierarchy", "trap": "I comes before E. C, H sounds like K."},
+  {"ctx": "Research class", "q": "What's your topic?", "i": "The new millennium.", "a": "millennium", "trap": "Double L and double N."},
+  {"ctx": "Research class", "q": "How did you do it?", "i": "With a new technique.", "a": "technique", "trap": "C, H sounds like K. It ends in Q, U, E."},
+  {"ctx": "Office", "q": "Who's that?", "i": "She's my colleague.", "a": "colleague", "trap": "There is a double L. It ends in G, U, E."},
+  {"ctx": "Office", "q": "Who decides?", "i": "The committee.", "a": "committee", "trap": "Three doubles: double M, double T and double E."},
+  {"ctx": "Office", "q": "What does she do?", "i": "She's an entrepreneur.", "a": "entrepreneur", "trap": "It ends in N, E, U, R."},
+  {"ctx": "Office", "q": "What are you looking at?", "i": "My schedule.", "a": "schedule", "trap": "S, C, H at the start. It ends in U, L, E."},
+  {"ctx": "Office", "q": "What are you looking at?", "i": "The calendar.", "a": "calendar", "trap": "It ends in A, R, not E, R."},
+  {"ctx": "Office", "q": "Which office do you need?", "i": "Maintenance.", "a": "maintenance", "trap": "M, A, I, N, then T, E, N, A, N, C, E."},
+  {"ctx": "Shop", "q": "What do you need?", "i": "I need the receipt.", "a": "receipt", "trap": "The P is silent. E comes before I."},
+  {"ctx": "Shop", "q": "What do you need?", "i": "A new refrigerator.", "a": "refrigerator", "trap": "There is no D. G is 'jee'."},
+  {"ctx": "Shop", "q": "What does it have?", "i": "It has a guarantee.", "a": "guarantee", "trap": "G, U, A at the start. It ends in double E."},
+  {"ctx": "Shop", "q": "What do they sell?", "i": "Jewelry.", "a": "jewelry", "trap": "J is 'jay', E is 'ee', W is 'double u'."},
+  {"ctx": "Language class", "q": "What's a hard word?", "i": "I think it's queue.", "a": "queue", "trap": "You hear one letter name, but there are five letters."},
+  {"ctx": "Language class", "q": "What's a hard word?", "i": "Yacht.", "a": "yacht", "trap": "C and H are silent. Y is 'why'."},
+  {"ctx": "Language class", "q": "What's today's topic?", "i": "Foreign languages.", "a": "foreign", "trap": "E comes before I. The G is silent."},
+  {"ctx": "Language class", "q": "What do we need more of?", "i": "Vocabulary.", "a": "vocabulary", "trap": "V is 'vee', B is 'bee'. It ends in A, R, Y."},
+  {"ctx": "Language class", "q": "What does a good reader need?", "i": "Knowledge.", "a": "knowledge", "trap": "The K is silent. There is a D before G, E."},
+  {"ctx": "Language class", "q": "What should I be?", "i": "Be thorough.", "a": "thorough", "trap": "It ends in O, U, G, H."},
+  {"ctx": "History class", "q": "What did they build?", "i": "A parliament.", "a": "parliament", "trap": "There is a silent I: L, I, A."},
+  {"ctx": "History class", "q": "What did they need to do?", "i": "They needed to succeed.", "a": "succeed", "trap": "Double C and double E."},
+  {"ctx": "History class", "q": "What did he do?", "i": "He liked to exaggerate.", "a": "exaggerate", "trap": "One X and a double G."}
+);
+// Where each extra spelling clip starts in spelling-more.mp3.
+window.SU_SPELL_IDX = {"a":{"It's Harvey. Let me spell that for you.":[162480,11400],"Griffiths. Let me spell that for you.":[173880,10560],"This is Mr. Wright. Let me spell that for you.":[184440,13920],"Sure. It's Yardley. Let me spell that for you.":[198360,13320],"Vaughn. Let me spell that for you.":[211680,9960],"It's Zachary. Let me spell that for you.":[221640,11640],"It's Aaron. Let me spell that for you.":[233280,11520],"It's Yvonne. Let me spell that for you.":[244800,11880],"She's called Heather. Let me spell that for you.":[256680,12960],"It's for Rebecca. Let me spell that for you.":[269640,12720],"Someone called Kingsley. Let me spell that for you.":[282360,14760],"Ms. Hawkins. Let me spell that for you.":[297120,12480],"Professor Wyatt. Let me spell that for you.":[309600,12960],"It's under Joyce. Let me spell that for you.":[322560,12840],"Of course. It's Sawyer. Let me spell that for you.":[335400,14160],"Hawthorne Street. Let me spell that for you.":[349560,12960],"To Gloucester Road. Let me spell that for you.":[362520,13320],"Six Wheeler Road. Let me spell that for you.":[375840,13680],"Cincinnati. Let me spell that for you.":[389520,12240],"In Massachusetts. Let me spell that for you.":[401760,13560],"In Mississippi. Let me spell that for you.":[415320,12600],"At Cambridge. Let me spell that for you.":[427920,11640],"We went to Pittsburgh. Let me spell that for you.":[439560,13560],"The Philippines. Let me spell that for you.":[453120,12600],"I have it here. Let me spell that for you.":[465720,12120],"Yes, I do. Let me spell that for you.":[477840,12480],"It's on the board. Let me spell that for you.":[490320,12360],"It's a short one. Let me spell that for you.":[502680,12600],"It's my first name and surname. Let me spell that for you.":[515280,16440],"Yes, please do. Let me spell that for you.":[531720,13440],"It's easy. Let me spell that for you.":[545160,11520],"To my home email. Let me spell that for you.":[556680,13680],"It's my surname. Let me spell that for you.":[570360,12960],"My old one. Let me spell that for you.":[583320,12240],"This one. Necessary. Let me spell that for you.":[595560,14400],"Definitely? Let me spell that for you.":[609960,11040],"It's environment. Let me spell that for you.":[621000,12960],"The word embarrassed. Let me spell that for you.":[633960,13440],"Pronunciation. Let me spell that for you.":[647400,13320],"The word temperature. Let me spell that for you.":[660720,13200],"They're parallel. Let me spell that for you.":[673920,12000],"Psychology. Let me spell that for you.":[685920,11880],"It's about hierarchy. Let me spell that for you.":[697800,14520],"With a new technique. Let me spell that for you.":[712320,13560],"The committee. Let me spell that for you.":[725880,11400],"My schedule. Let me spell that for you.":[737280,11760],"Maintenance. Let me spell that for you.":[749040,12000],"A new refrigerator. Let me spell that for you.":[761040,13800],"Jewelry. Let me spell that for you.":[774840,10320],"Yacht. Let me spell that for you.":[785160,9600],"Vocabulary. Let me spell that for you.":[794760,12600],"Be thorough. Let me spell that for you.":[807360,11040],"They needed to succeed. Let me spell that for you.":[818400,14520],"It's Jennings. Let me spell that for you.":[998520,12360],"It's Hughes. Let me spell that for you.":[1010880,11640],"It's Mrs. Quigley. Let me spell that for you.":[1022520,13920],"Hayes. Let me spell that for you.":[1036440,10080],"It's Weaver. Let me spell that for you.":[1046520,11520],"Isaac. Let me spell that for you.":[1058040,10320],"Eileen. Let me spell that for you.":[1068360,10200],"Matthew. Let me spell that for you.":[1078560,10680],"His name is Geoffrey. Let me spell that for you.":[1089240,14400],"Mr. Phillips. Let me spell that for you.":[1103640,12840],"Her name is Beatrice. Let me spell that for you.":[1116480,14400],"Mr. Ferguson. Let me spell that for you.":[1130880,13200],"Dr. Gregory. Let me spell that for you.":[1144080,12480],"Jacqueline. Let me spell that for you.":[1156560,10800],"Greenwich Street. Let me spell that for you.":[1167360,12360],"To Juniper Avenue. Let me spell that for you.":[1179720,14040],"Twelve Jersey Street. Let me spell that for you.":[1193760,14640],"It's going to Leicester. Let me spell that for you.":[1208400,13560],"In Edinburgh. Let me spell that for you.":[1221960,12120],"In Tennessee. Let me spell that for you.":[1234080,12240],"It stops at Winchester. Let me spell that for you.":[1246320,14760],"Philadelphia. Let me spell that for you.":[1261080,12120],"She's from Kyrgyzstan. Let me spell that for you.":[1273200,14400],"He's from Zimbabwe. Let me spell that for you.":[1287600,14160],"It's on my phone. Let me spell that for you.":[1301760,12360],"Yes. Just a second. Let me spell that for you.":[1314120,14160],"I wrote it down. Let me spell that for you.":[1328280,12480],"Here it is. Let me spell that for you.":[1340760,11400],"It's quite short. Let me spell that for you.":[1352160,12720],"Of course. Let me spell that for you.":[1364880,10920],"It's my full name. Let me spell that for you.":[1375800,13320],"Send them to Judy. Let me spell that for you.":[1389120,13440],"I use this one. Let me spell that for you.":[1402560,12840],"The one for school. Let me spell that for you.":[1415400,13080],"It's the word separate. Let me spell that for you.":[1428480,13680],"Occurrence? Let me spell that for you.":[1442160,11520],"Government. Let me spell that for you.":[1453680,10440],"The word privilege. Let me spell that for you.":[1464120,13440],"The bibliography. Let me spell that for you.":[1477560,12960],"In the laboratory. Let me spell that for you.":[1490520,12600],"It's a vacuum. Let me spell that for you.":[1503120,12240],"Archaeology. Let me spell that for you.":[1515360,11880],"The new millennium. Let me spell that for you.":[1527240,12960],"She's my colleague. Let me spell that for you.":[1540200,12840],"She's an entrepreneur. Let me spell that for you.":[1553040,13920],"The calendar. Let me spell that for you.":[1566960,11640],"I need the receipt. Let me spell that for you.":[1578600,13320],"It has a guarantee. Let me spell that for you.":[1591920,13680],"I think it's queue. Let me spell that for you.":[1605600,12600],"Foreign languages. Let me spell that for you.":[1618200,13800],"Knowledge. Let me spell that for you.":[1632000,10440],"A parliament. Let me spell that for you.":[1642440,11640],"He liked to exaggerate. Let me spell that for you.":[1654080,14760]},"b":{"What's your family name?":[0,6600],"Can I have your name?":[6600,6120],"What's your first name?":[12720,6120],"Who wrote the book?":[18840,5520],"Who teaches this class?":[24360,7320],"Where are you going?":[31680,5280],"Where were you born?":[36960,5520],"Where does the train stop?":[42480,7080],"Which country is she from?":[49560,7080],"What's your booking code?":[56640,6480],"What's the Wi-Fi code?":[63120,6840],"What's your work email?":[69960,6240],"Which email did you use?":[76200,7440],"How do you write that?":[83640,6000],"What did you look up?":[89640,5880],"What goes on the last page?":[95520,8040],"What kind of lines are they?":[103560,7080],"What are you studying?":[110640,6000],"How did you do it?":[116640,5760],"Who decides?":[122400,5280],"What are you looking at?":[127680,6000],"What do you need?":[133680,5040],"What do they sell?":[138720,5400],"What do we need more of?":[144120,6240],"What should I be?":[150360,5400],"What did they need to do?":[155760,6720],"Who's calling, please?":[832920,6480],"What's the patient's name?":[839400,6960],"And your friend's name?":[846360,6480],"What's the teacher's name?":[852840,7080],"What name is the table under?":[859920,8640],"Which city is it going to?":[868560,7800],"Where are you staying?":[876360,5760],"Which city did you visit?":[882120,7200],"Which country is he from?":[889320,7200],"Do you have a booking code?":[896520,7080],"What's the class code?":[903600,6720],"What's your email?":[910320,5400],"Which word is wrong?":[915720,6240],"What's the key word?":[921960,6240],"What are we learning today?":[928200,6840],"Where do we meet?":[935040,5160],"What's in the tube?":[940200,5640],"What's your topic?":[945840,5760],"Who's that?":[951600,4680],"What does she do?":[956280,5280],"Which office do you need?":[961560,7080],"What does it have?":[968640,5400],"What's a hard word?":[974040,5760],"What does a good reader need?":[979800,7680],"What did they build?":[987480,5640],"What did he do?":[993120,5400]}};
 /* Say It: q is the one thing to listen for. pair:true items can be used with a partner. */
 window.SU_SAYIT = [
   { id: "stress", t: "Word stress", how: "Make one syllable longer, louder and higher. Keep the others short.", q: "Is ONE syllable clearly stronger, and is it the same one?", items: ["mistake", "computer", "important", "develop", "engineer", "understand"], show: { mistake: "mis-TAKE", computer: "com-PU-ter", important: "im-POR-tant", develop: "de-VEL-op", engineer: "en-gi-NEER", understand: "un-der-STAND" } },
@@ -2769,11 +2882,12 @@ let IDX = null;
 // The sound files are normally in voices/. If they were uploaded next to this page instead, they are used from there.
 let FLAT = false;
 const getIndex = u => fetch(u, { cache: "no-cache" }).then(r => { if (!r.ok) throw 0; return r.json(); });
-const packUrl = k => !FLAT ? "voices/" + k + ".mp3" : k === "a/spelling" ? "spelling%20(1).mp3" : k.slice(2) + ".mp3";
+const packUrl = k => k === "spelling-more" ? k + ".mp3" : !FLAT ? "voices/" + k + ".mp3" : k === "a/spelling" ? "spelling%20(1).mp3" : k.slice(2) + ".mp3";
 const idxReady = getIndex("voices/index.json").catch(() => getIndex("index.json").then(j => { FLAT = true; return j; })).then(j => { IDX = j; }).catch(() => { IDX = { a: {}, b: {} }; $("#voiceNote").textContent = "The recorded voices didn't load, so this device's voice is used."; });
 const packs = {}, urls = {};
+idxReady.then(() => { const X = window.SU_SPELL_IDX; ["a", "b"].forEach(v => Object.keys(X[v]).forEach(t => { IDX[v][t] = ["spelling-more"].concat(X[v][t]); })); });
 function pack(v, p) {
-  const k = v + "/" + p;
+  const k = p === "spelling-more" ? p : v + "/" + p;
   return packs[k] || (packs[k] = fetch(packUrl(k), { cache: "no-cache" }).then(r => { if (!r.ok || /text\/html/.test(r.headers.get("content-type") || "")) throw 0; $("#voiceNote").textContent = ""; return r.arrayBuffer(); }).catch(e => { delete packs[k]; $("#voiceNote").textContent = "The recorded voice didn't load. Check your internet connection and try again."; throw e; }));
 }
 function findClip(text, prefer) {
@@ -2869,7 +2983,7 @@ addEventListener("click", e => {
   if (b && performance.now() < quietUntil && b.closest("main")) { e.preventDefault(); e.stopImmediatePropagation(); return; }
   acts++; if (!b) return;
   // The choice that is already on: do nothing instead of starting the round again.
-  if (b.getAttribute("aria-pressed") === "true" && b.closest(".seg, #numLev, #wsLev, #sayTargets")) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if (b.getAttribute("aria-pressed") === "true" && b.closest(".seg, #wsLev, #sayTargets")) { e.preventDefault(); e.stopImmediatePropagation(); return; }
   if (b.type === "submit" || b.dataset.guide || /(Next|Again|Yes|N2)$/.test(b.id)) quietUntil = performance.now() + 400;
 }, true);
 addEventListener("keydown", e => { if (e.key === "Enter" || /^[1-9yn]$/i.test(e.key)) { if (e.repeat) { e.preventDefault(); e.stopImmediatePropagation(); return; } acts++; } }, true);
@@ -3026,13 +3140,13 @@ $$("#mod-ed .spk:empty").forEach(b => b.innerHTML = SPK);
 const lane = $("#edLane"), stage = $("#edStage"), ov = $("#dropOverlay");
 const D = {
   running: false, frozen: false, paused: false, mode: "read", pending: false,
-  score: 0, level: 1, lives: 3, combo: 0, inLevel: 0, right: 0, total: 0,
+  score: 0, level: 1, speed: 1, slips: 0, combo: 0, inLevel: 0, right: 0, total: 0,
   cur: null, bag: [], missed: [], last: 0, raf: 0, timers: [],
   best: getInt("ed-best-drop", 0),
   bestLvl: getInt("ed-best-level", 1) || 1
 };
 const PER_LEVEL = 8;
-const fallMs = () => Math.max(2500, 7800 - (D.level - 1) * 700) * (D.mode === "ear" ? 1.2 : 1);
+const fallMs = () => Math.max(2500, 7800 - (D.speed - 1) * 700) * (D.mode === "ear" ? 1.2 : 1);
 const later = (fn, ms) => { const id = setTimeout(fn, ms); D.timers.push(id); return id; };
 function clearTimers() { D.timers.forEach(clearTimeout); D.timers = []; }
 function renderHud() {
@@ -3041,8 +3155,7 @@ function renderHud() {
   const mult = 1 + Math.floor(D.combo / 5);
   $("#hCombo").textContent = "×" + mult + (D.combo ? " (" + D.combo + ")" : "");
   $("#hComboWrap").classList.toggle("hot", mult > 1);
-  $("#hHearts").innerHTML = [0, 1, 2].map(i => '<span class="' + (i < D.lives ? "" : "lost") + '">♥</span>').join("");
-  $("#hHearts").setAttribute("aria-label", D.lives + " lives left");
+  $("#dFin").disabled = !D.running;
   $("#dBest").textContent = D.best; $("#dBestLvl").textContent = D.bestLvl;
   $("#dAcc").textContent = D.total ? Math.round(D.right / D.total * 100) + "%" : "–";
   $("#pauseBtn").disabled = !D.running;
@@ -3053,13 +3166,13 @@ function showStart() {
     '<p style="margin:0;max-width:40ch">Words fall. Listen, say them, and drop each one into the right <i>-ed</i> sound bin.</p>' +
     '<div class="demo"><span style="background:var(--t)">watched /t/</span><span style="background:var(--d)">played /d/</span><span style="background:var(--id)">wanted /ɪd/</span></div>' +
     '<button class="btn primary big" type="button" id="dStart">Start game</button>' +
-    '<p class="kbd" style="margin:0">Turn your sound on. Three lives. Speed goes up every level.</p>';
+    '<p class="kbd" style="margin:0">Turn your sound on. Play as long as you like: a wrong answer never ends the game. Press <b>Finish</b> to see your results.</p>';
   ov.hidden = false;
   $("#dStart").onclick = startDrop;
 }
 function startDrop() {
   clearTimers(); cancelAnimationFrame(D.raf);
-  Object.assign(D, { running: true, frozen: false, paused: false, pending: false, score: 0, level: 1, lives: 3, combo: 0, inLevel: 0, right: 0, total: 0, cur: null, bag: [], missed: [] });
+  Object.assign(D, { running: true, frozen: false, paused: false, pending: false, score: 0, level: 1, speed: 1, slips: 0, combo: 0, inLevel: 0, right: 0, total: 0, cur: null, bag: [], missed: [] });
   lane.innerHTML = ""; ov.hidden = true;
   fx.click(); renderHud(); lockMode(true);
   D.last = performance.now();
@@ -3110,7 +3223,7 @@ function dropAnswer(e) {
   const { w, el, t } = D.cur;
   D.total++;
   if (e !== w.e) return miss(e);
-  D.right++; D.combo++;
+  D.right++; D.combo++; D.slips = 0;
   const mult = 1 + Math.floor(D.combo / 5);
   const speed = Math.max(0, Math.round(10 * (1 - t / fallMs())));
   const pts = (10 + speed) * mult * (D.mode === "ear" ? 2 : 1);
@@ -3136,7 +3249,8 @@ function dropAnswer(e) {
 function miss(chosen) {
   const { w, el } = D.cur;
   if (chosen === null) D.total++;
-  D.frozen = true; D.lives--; D.combo = 0;
+  D.frozen = true; D.combo = 0;
+  if (++D.slips >= 2) { D.slips = 0; D.speed = Math.max(1, D.speed - 1); }   // two misses in a row: slow down a little
   if (!D.missed.includes(w)) D.missed.push(w);
   fx.bad();
   el.classList.add("no");
@@ -3154,47 +3268,46 @@ function miss(chosen) {
   later(function fin() {
     if (D.paused) return later(fin, 200);
     fix.remove(); el.remove(); D.cur = null; D.frozen = false;
-    if (D.lives <= 0) gameOver(); else spawn();
+    spawn();
   }, 3000);
 }
 function levelUp() {
-  D.level++; D.inLevel = 0; D.frozen = true;
-  const bonus = D.level % 2 === 1 && D.lives < 3;
-  if (bonus) D.lives++;
+  D.level++; D.speed++; D.inLevel = 0; D.frozen = true; logRound("ed");
   fx.level();
   const l = document.createElement("div");
   l.className = "lvl";
-  l.innerHTML = "<strong>Level " + D.level + "</strong><span>" + (bonus ? "Faster! +1 life" : "Faster!") + "</span>";
+  l.innerHTML = "<strong>Level " + D.level + "</strong><span>A little faster!</span>";
   lane.appendChild(l);
-  announce("Level " + D.level + (bonus ? ". Plus one life." : "."));
+  announce("Level " + D.level + ".");
   renderHud();
   later(() => { l.remove(); D.frozen = false; spawn(); }, 1500);
 }
 function gameOver() {
   D.running = false; cancelAnimationFrame(D.raf); clearTimers(); lockMode(false);
   const newBest = D.score > D.best;
-  if (D.score > 0) logRound("ed");
+  if (D.score > 0 && D.level === 1) logRound("ed");
   if (newBest) { D.best = D.score; store.set("ed-best-drop", String(D.best)); }
   if (D.level > D.bestLvl) { D.bestLvl = D.level; store.set("ed-best-level", String(D.bestLvl)); }
   renderHud();
   const acc = D.total ? Math.round(D.right / D.total * 100) : 0;
-  ov.innerHTML = '<p class="eyebrow">' + (newBest ? "New best score!" : "Game over") + '</p><div class="title">' + D.score + " points</div>" +
+  ov.innerHTML = '<p class="eyebrow">' + (newBest ? "New best score!" : "Well done") + '</p><div class="title">' + D.score + " points</div>" +
     "<p style=\"margin:0\">Level " + D.level + " · " + D.right + " correct · " + acc + "% accuracy</p>" +
     (D.missed.length ? '<div><p class="eyebrow" style="margin-bottom:8px">Practise these. Tap to listen.</p><div class="miss-list">' +
       D.missed.map(w => '<button class="btn small" type="button" data-say="' + esc(sb(w)) + "|" + esc(sp(w)) + '">' + esc(w.p) + ' <span class="ipa end-' + w.e + '">' + END[w.e].sym + "</span></button>").join("") + "</div></div>" : "") +
     '<button class="btn primary big" type="button" id="dStart">Play again</button>';
   ov.hidden = false;
   $("#dStart").onclick = startDrop;
-  announce("Game over. " + D.score + " points.");
-  if (newBest) { fx.win(); confetti(); } else fx.over();
+  announce("Finished. " + D.score + " points.");
+  if (newBest) { fx.win(); confetti(); } else if (D.score) fx.level();
 }
+$("#dFin").onclick = () => { if (!D.running) return; stopSpeech(); D.paused = false; lane.innerHTML = ""; D.cur = null; gameOver(); };
 function pauseDrop() {
   if (!D.running || D.paused) return;
   D.paused = true; stopSpeech();
-  ov.innerHTML = '<div class="title">Paused</div><button class="btn primary big" type="button" id="dResume">Resume</button><button class="btn" type="button" id="dQuit">End game</button>';
+  ov.innerHTML = '<div class="title">Paused</div><button class="btn primary big" type="button" id="dResume">Resume</button><button class="btn" type="button" id="dQuit">Finish and see results</button>';
   ov.hidden = false;
   $("#dResume").onclick = resumeDrop;
-  $("#dQuit").onclick = () => { D.paused = false; D.lives = 0; lane.innerHTML = ""; D.cur = null; gameOver(); };
+  $("#dQuit").onclick = () => { D.paused = false; lane.innerHTML = ""; D.cur = null; gameOver(); };
   renderHud();
 }
 function resumeDrop() {
@@ -4350,11 +4463,11 @@ const sTypeBadge = w => S_TYPES[w.type] ? '<span class="type-badge">' + S_TYPES[
 const sLane = $("#sLane"), sStage = $("#sStage"), sOv = $("#sOverlay");
 const SD = {
   running: false, frozen: false, paused: false, mode: "read", pending: false,
-  score: 0, level: 1, lives: 3, combo: 0, inLevel: 0, right: 0, total: 0,
+  score: 0, level: 1, speed: 1, slips: 0, combo: 0, inLevel: 0, right: 0, total: 0,
   cur: null, bag: [], missed: [], last: 0, raf: 0, timers: [],
   best: getInt("s-best-drop", 0), bestLvl: getInt("s-best-level", 1) || 1
 };
-const sdFallMs = () => Math.max(2500, 7800 - (SD.level - 1) * 700) * (SD.mode === "ear" ? 1.2 : 1);
+const sdFallMs = () => Math.max(2500, 7800 - (SD.speed - 1) * 700) * (SD.mode === "ear" ? 1.2 : 1);
 const sdLater = (fn, ms) => { const id = setTimeout(fn, ms); SD.timers.push(id); return id; };
 function sdClearTimers() { SD.timers.forEach(clearTimeout); SD.timers = []; }
 function sdHud() {
@@ -4362,8 +4475,7 @@ function sdHud() {
   const mult = 1 + Math.floor(SD.combo / 5);
   $("#sHCombo").textContent = "×" + mult + (SD.combo ? " (" + SD.combo + ")" : "");
   $("#sHComboWrap").classList.toggle("hot", mult > 1);
-  $("#sHHearts").innerHTML = [0, 1, 2].map(i => '<span class="' + (i < SD.lives ? "" : "lost") + '">♥</span>').join("");
-  $("#sHHearts").setAttribute("aria-label", SD.lives + " lives left");
+  $("#sdFin").disabled = !SD.running;
   $("#sdBest").textContent = SD.best; $("#sdBestLvl").textContent = SD.bestLvl;
   $("#sdAcc").textContent = SD.total ? Math.round(SD.right / SD.total * 100) + "%" : "–";
   $("#sPauseBtn").disabled = !SD.running;
@@ -4375,7 +4487,7 @@ function sdShowStart() {
       ? '<p style="margin:0;max-width:40ch">Words fall. Listen, say them, and drop each one into the right <i>-s</i> sound bin.</p>' +
         '<div class="demo"><span style="background:var(--t)">cooks /s/</span><span style="background:var(--d)">plays /z/</span><span style="background:var(--id)">watches /ɪz/</span></div>' +
         '<button class="btn primary big" type="button" id="sdStart">Start game</button>' +
-        '<p class="kbd" style="margin:0">Turn your sound on. Three lives. Speed goes up every level.</p>'
+        '<p class="kbd" style="margin:0">Turn your sound on. Play as long as you like: a wrong answer never ends the game. Press <b>Finish</b> to see your results.</p>'
       : '<p class="m0 muted">No -s words loaded yet.</p>');
   sOv.hidden = false;
   if ($("#sdStart")) $("#sdStart").onclick = sdStart;
@@ -4383,7 +4495,7 @@ function sdShowStart() {
 function sdStart() {
   if (!SEND.length) return;
   sdClearTimers(); cancelAnimationFrame(SD.raf);
-  Object.assign(SD, { running: true, frozen: false, paused: false, pending: false, score: 0, level: 1, lives: 3, combo: 0, inLevel: 0, right: 0, total: 0, cur: null, bag: [], missed: [] });
+  Object.assign(SD, { running: true, frozen: false, paused: false, pending: false, score: 0, level: 1, speed: 1, slips: 0, combo: 0, inLevel: 0, right: 0, total: 0, cur: null, bag: [], missed: [] });
   sLane.innerHTML = ""; sOv.hidden = true;
   fx.click(); sdHud(); sdLock(true);
   SD.last = performance.now();
@@ -4433,7 +4545,7 @@ function sdAnswer(e) {
   const { w, el, t } = SD.cur;
   SD.total++;
   if (e !== w.e) return sdMiss(e);
-  SD.right++; SD.combo++;
+  SD.right++; SD.combo++; SD.slips = 0;
   const mult = 1 + Math.floor(SD.combo / 5);
   const speed = Math.max(0, Math.round(10 * (1 - t / sdFallMs())));
   const pts = (10 + speed) * mult * (SD.mode === "ear" ? 2 : 1);
@@ -4457,7 +4569,8 @@ function sdAnswer(e) {
 function sdMiss(chosen) {
   const { w, el } = SD.cur;
   if (chosen === null) SD.total++;
-  SD.frozen = true; SD.lives--; SD.combo = 0;
+  SD.frozen = true; SD.combo = 0;
+  if (++SD.slips >= 2) { SD.slips = 0; SD.speed = Math.max(1, SD.speed - 1); }   // two misses in a row: slow down a little
   if (!SD.missed.includes(w)) SD.missed.push(w);
   fx.bad();
   el.classList.add("no");
@@ -4473,46 +4586,45 @@ function sdMiss(chosen) {
   announce((chosen === null ? "Too slow. " : "Not quite. ") + w.w + " ends in " + S_END[w.e].sym + ".");
   sdHud();
   sdLater(() => { if (route.m === "s" && !SD.paused) say(w.say); }, 350);
-  sdLater(function fin() { if (SD.paused) return sdLater(fin, 200); fix.remove(); el.remove(); SD.cur = null; SD.frozen = false; if (SD.lives <= 0) sdOver(); else sdSpawn(); }, 3000);
+  sdLater(function fin() { if (SD.paused) return sdLater(fin, 200); fix.remove(); el.remove(); SD.cur = null; SD.frozen = false; sdSpawn(); }, 3000);
 }
 function sdLevelUp() {
-  SD.level++; SD.inLevel = 0; SD.frozen = true;
-  const bonus = SD.level % 2 === 1 && SD.lives < 3;
-  if (bonus) SD.lives++;
+  SD.level++; SD.speed++; SD.inLevel = 0; SD.frozen = true; logRound("s");
   fx.level();
   const l = document.createElement("div");
   l.className = "lvl";
-  l.innerHTML = "<strong>Level " + SD.level + "</strong><span>" + (bonus ? "Faster! +1 life" : "Faster!") + "</span>";
+  l.innerHTML = "<strong>Level " + SD.level + "</strong><span>A little faster!</span>";
   sLane.appendChild(l);
-  announce("Level " + SD.level + (bonus ? ". Plus one life." : "."));
+  announce("Level " + SD.level + ".");
   sdHud();
   sdLater(() => { l.remove(); SD.frozen = false; sdSpawn(); }, 1500);
 }
 function sdOver() {
   SD.running = false; cancelAnimationFrame(SD.raf); sdClearTimers(); sdLock(false);
   const newBest = SD.score > SD.best;
-  if (SD.score > 0) logRound("s");
+  if (SD.score > 0 && SD.level === 1) logRound("s");
   if (newBest) { SD.best = SD.score; store.set("s-best-drop", String(SD.best)); }
   if (SD.level > SD.bestLvl) { SD.bestLvl = SD.level; store.set("s-best-level", String(SD.bestLvl)); }
   sdHud();
   const acc = SD.total ? Math.round(SD.right / SD.total * 100) : 0;
-  sOv.innerHTML = '<p class="eyebrow">' + (newBest ? "New best score!" : "Game over") + '</p><div class="title">' + SD.score + " points</div>" +
+  sOv.innerHTML = '<p class="eyebrow">' + (newBest ? "New best score!" : "Well done") + '</p><div class="title">' + SD.score + " points</div>" +
     '<p style="margin:0">Level ' + SD.level + " · " + SD.right + " correct · " + acc + "% accuracy</p>" +
     (SD.missed.length ? '<div><p class="eyebrow" style="margin-bottom:8px">Practise these. Tap to listen.</p><div class="miss-list">' +
       SD.missed.map(w => '<button class="btn small" type="button" data-say="' + sayAttr(w.say) + '">' + esc(w.w) + ' <span class="ipa end-' + S_END[w.e].cls + '">' + S_END[w.e].sym + "</span></button>").join("") + "</div></div>" : "") +
     '<button class="btn primary big" type="button" id="sdStart">Play again</button>';
   sOv.hidden = false;
   $("#sdStart").onclick = sdStart;
-  announce("Game over. " + SD.score + " points.");
-  if (newBest) { fx.win(); confetti(); } else fx.over();
+  announce("Finished. " + SD.score + " points.");
+  if (newBest) { fx.win(); confetti(); } else if (SD.score) fx.level();
 }
+$("#sdFin").onclick = () => { if (!SD.running) return; stopSpeech(); SD.paused = false; sLane.innerHTML = ""; SD.cur = null; sdOver(); };
 function sdPause() {
   if (!SD.running || SD.paused) return;
   SD.paused = true; stopSpeech();
-  sOv.innerHTML = '<div class="title">Paused</div><button class="btn primary big" type="button" id="sdResume">Resume</button><button class="btn" type="button" id="sdQuit">End game</button>';
+  sOv.innerHTML = '<div class="title">Paused</div><button class="btn primary big" type="button" id="sdResume">Resume</button><button class="btn" type="button" id="sdQuit">Finish and see results</button>';
   sOv.hidden = false;
   $("#sdResume").onclick = sdResume;
-  $("#sdQuit").onclick = () => { SD.paused = false; SD.lives = 0; sLane.innerHTML = ""; SD.cur = null; sdOver(); };
+  $("#sdQuit").onclick = () => { SD.paused = false; sLane.innerHTML = ""; SD.cur = null; sdOver(); };
   sdHud();
 }
 function sdResume() {
@@ -4843,26 +4955,34 @@ function checkDigits(it, typed) {
   if (/^\d{1,3}(\.\d{3})+(,\d+)?$|^\d+,\d+$/.test(t) && parseFloat(t.replace(/\./g, "").replace(",", ".")) === target) return { ok: true, tr: true };
   return { ok: false };
 }
-const NLEV = window.SU_NUM.levels, NN = 8;
-const N = { lev: store.get("num-lev") || "teens", mode: store.get("num-mode") || "choose", list: [], i: 0, score: 0, spell: 0, done: false, answered: false, played: false, missed: [] };
+/* One round holds every part, in order. New questions come first: a question returns only after the others in its part have been answered. */
+const seenList = k => { try { const x = JSON.parse(store.get(k) || "[]"); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+function pickFresh(key, items, n, id) { const rank = new Map(seenList(key).map((x, i) => [x, i + 1])); return shuffle(items).sort((a, b) => (rank.get(id(a)) || 0) - (rank.get(id(b)) || 0)).slice(0, n); }
+function markSeen(key, x) { store.set(key, JSON.stringify(seenList(key).filter(y => y !== x).concat(x))); }
+const partHTML = (k, n, name, tip) => '<p class="part"><b>Part ' + (k + 1) + " of " + n + "</b> <span>" + esc(name) + "</span></p>" + (tip ? '<p class="m0 muted">' + esc(tip) + "</p>" : "");
+const NLEV = window.SU_NUM.levels, NN = 5;
+const N = { mode: store.get("num-mode") || "choose", list: [], i: 0, score: 0, spell: 0, done: false, answered: false, played: false, missed: [] };
 const nClip = it => it.s.replace("___", "{" + it.n + (it.y ? "y" : "") + "}"), nBare = (it, n) => "{" + n + (it.y ? "y" : "") + "}";
-function numStart(auto) { N.list = shuffle(window.SU_NUM.items.filter(x => x.l === N.lev)).slice(0, NN).map(x => Object.assign({ opts: shuffle([x.n].concat(x.o)) }, x)); Object.assign(N, { i: 0, score: 0, spell: 0, done: false, answered: false, played: false, missed: [] }); numRender(auto); }
+function numStart(auto) {
+  N.list = NLEV.flatMap(l => shuffle(pickFresh("num-seen", window.SU_NUM.items.filter(x => x.l === l.id), NN, x => x.s))).map(x => Object.assign({ opts: shuffle([x.n].concat(x.o)) }, x));
+  Object.assign(N, { i: 0, score: 0, spell: 0, inWords: 0, done: false, answered: false, played: false, missed: [] }); numRender(auto);
+}
 function numPlay() { if (N.done) return; N.played = true; say(nClip(N.list[N.i]), $("#nPlay")); }
 function numBar() {
-  $("#numBar").innerHTML = segHTML("nMode", [["choose", "Choose"], ["digits", "Type the number"], ["words", "Write it in words"]], N.mode);
-  $("#numLev").innerHTML = NLEV.map(l => '<button class="chip" type="button" data-v="' + l.id + '" aria-pressed="' + (l.id === N.lev) + '">' + esc(l.label) + "</button>").join("");
-  $$("#nMode button").forEach(b => b.onclick = () => { N.mode = b.dataset.v; store.set("num-mode", N.mode); fx.click(); numBar(); numStart(true); });
-  $$("#numLev button").forEach(b => b.onclick = () => { N.lev = b.dataset.v; store.set("num-lev", N.lev); fx.click(); numBar(); numStart(true); });
+  $("#numBar").innerHTML = '<span class="barlab">Answer by</span>' + segHTML("nMode", [["choose", "Choosing"], ["digits", "Typing"], ["words", "Writing in words"]], N.mode);
+  // Changing how you answer keeps your place in the round.
+  $$("#nMode button").forEach(b => b.onclick = () => { N.mode = b.dataset.v; store.set("num-mode", N.mode); fx.click(); numBar(); if (!N.answered) numRender(!N.done); });
 }
 function numRender(auto) {
   const card = $("#numCard");
   if (N.done) {
     store.set("num-best", String(Math.max(getInt("num-best", 0), Math.round(N.score / N.list.length * 100))));
-    card.innerHTML = doneHTML(N.score, N.list.length, (N.mode === "words" ? "<p class='m0'>Heard correctly: <b>" + N.score + "</b>. Spelled correctly: <b>" + N.spell + "</b>.</p>" : "") + (N.missed.length ? '<div><h3>Listen again</h3><ul class="summary-list">' + N.missed.map(it => '<li><span>' + esc(it.s.replace("___", it.n)) + '</span><button class="btn spk" type="button" data-say="' + sayAttr(nClip(it)) + '" aria-label="Listen">' + SPK + "</button></li>").join("") + "</ul></div>" : "<p class='m0'>You heard every number. Try a harder set or write them in words.</p>"), "nAgain");
+    card.innerHTML = doneHTML(N.score, N.list.length, (N.inWords ? "<p class='m0'>Numbers you wrote in words: <b>" + N.inWords + "</b>. Spelled correctly: <b>" + N.spell + "</b>.</p>" : "") + (N.missed.length ? '<div><h3>Listen again</h3><ul class="summary-list">' + N.missed.map(it => '<li><span>' + esc(it.s.replace("___", it.n)) + '</span><button class="btn spk" type="button" data-say="' + sayAttr(nClip(it)) + '" aria-label="Listen">' + SPK + "</button></li>").join("") + "</ul></div>" : "<p class='m0'>You heard every number.</p>") + (N.mode === "words" ? "" : "<p class='m0'>Want a challenge? Choose <b>" + (N.mode === "choose" ? "Typing" : "Writing in words") + "</b> above, then start a new round.</p>"), "nAgain");
     $("#nAgain").onclick = () => { fx.click(); numStart(true); }; return;
   }
   const it = N.list[N.i], [a, b] = it.s.split("___");
-  card.innerHTML = progressHTML(N.i, N.list.length, "Number") +
+  const lv = NLEV.findIndex(l => l.id === it.l), first = !N.i || N.list[N.i - 1].l !== it.l;
+  card.innerHTML = progressHTML(N.i, N.list.length, "Question") + partHTML(lv, NLEV.length, NLEV[lv].label, first && NLEV[lv].tip) +
     '<div class="lead-row"><button class="bigplay" type="button" id="nPlay" aria-label="Play the sentence">' + SPK + '</button><p class="cloze">' + esc(a) + '<span class="blank" id="nBlank">?</span>' + esc(b) + "</p></div>" +
     (N.mode === "choose" ? '<div class="numopts" id="nOpts">' + it.opts.map(o => '<button class="opt" type="button" data-v="' + esc(o) + '"><span class="w">' + esc(o) + "</span></button>").join("") + "</div>"
       : '<form class="ansform" id="nForm"><input id="nIn" type="text" ' + (N.mode === "digits" ? 'inputmode="text" placeholder="For example 25 or 2.5"' : 'placeholder="For example twenty-five"') + ' aria-label="Your answer" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="btn primary big" type="submit">Check</button></form>') +
@@ -4882,8 +5002,9 @@ function numWhy(it, typed) {
 function numAnswer(val) {
   if (N.answered) return;
   const it = N.list[N.i]; let r, extra = "";
+  markSeen("num-seen", it.s);
   if (N.mode === "words") {
-    r = checkWords(it, val);
+    N.inWords++; r = checkWords(it, val);
     if (r.ok) N.spell++;
     else if (r.digits) extra = "<p class='m0'>You heard it correctly. Now write it in words, not in figures.</p>";
     else if (r.heard) extra = "<p class='m0'>You heard it correctly. Fix the spelling: " + r.fixes.map(f => "<s>" + esc(f[0]) + "</s> → <b>" + esc(f[1]) + "</b>").join(", ") + ".</p>";
@@ -4899,7 +5020,7 @@ function numAnswer(val) {
   $("#nRes").innerHTML = '<div class="msg ' + (good ? "ok" : r.heard ? "part" : "no") + '"><div class="verdict">' + (r.heard ? "Correct!" : "Not this time.") + "</div>" + (r.heard ? "" : "<p class='m0'>" + esc(numWhy(it, val)) + "</p>") + extra +
     "<p class='m0'><b>" + esc(it.n) + "</b> = " + esc(showWords(it)) + "</p>" +
     '<div><b>Tap to compare</b><div class="cmp" style="margin-top:6px">' + it.opts.map(o => '<button class="btn" type="button" data-say="' + sayAttr(nBare(it, o)) + '">' + SPK + esc(o) + "</button>").join("") + "</div></div>" +
-    '<div class="row"><button class="btn primary big" type="button" id="nNext">' + (N.i + 1 < N.list.length ? "Next number" : "See results") + "</button></div></div>";
+    '<div class="row"><button class="btn primary big" type="button" id="nNext">' + (N.i + 1 < N.list.length ? "Next" : "See results") + "</button></div></div>";
   announce((r.heard ? "Correct. " : "Not this time. ") + it.n);
   $("#nNext").onclick = numNext; focusNoScroll($("#nNext"));
 }
@@ -4908,30 +5029,33 @@ function numNext() { fx.click(); N.i++; N.answered = false; N.played = false; if
 /* =========================================================
    MODULE: SPELLING
    ========================================================= */
-const SP2 = { mode: store.get("spell-mode") === "letters" ? "letters" : "talk", list: [], i: 0, score: 0, done: false, answered: false, played: false };
+const SP2 = { list: [], i: 0, score: 0, done: false, answered: false, played: false };
 function letterParts(a, v) { const out = []; for (let i = 0; i < a.length; i++) { const c = a[i].toUpperCase(); if (c === ".") out.push({ t: "[dot]", v, n: 1 }); else if (c === "_") out.push({ t: "[underscore]", v, n: 1 }); else if (a[i + 1] && a[i + 1].toUpperCase() === c) { out.push({ t: "[double " + c + "]", v, n: 2 }); i++; } else out.push({ t: "[" + c + "]", v, n: 1 }); } return out; }
 const suffixPart = t => t.x ? [{ t: "[at example dot " + (t.x.endsWith("org") ? "org" : "com") + "]", v: "a" }] : [];
 function spellStart(auto) {
-  SP2.list = SP2.mode === "talk" ? window.SU_SPELL.talks.slice(0, 3).concat(shuffle(window.SU_SPELL.talks.slice(3)).slice(0, 5)) : shuffle(window.SU_SPELL.sets).slice(0, 10).map(s => ({ set: s, a: s[Math.floor(Math.random() * s.length)] }));
+  const talks = pickFresh("spell-seen", window.SU_SPELL.talks, 12, t => t.a).sort((a, b) => a.a.length - b.a.length);
+  SP2.list = talks.concat(shuffle(window.SU_SPELL.sets).slice(0, 8).map(s => ({ set: s, a: s[Math.floor(Math.random() * s.length)] })));
   Object.assign(SP2, { i: 0, score: 0, done: false, answered: false, played: false }); spellRender(auto);
 }
+// If the extra sound file is missing, only the questions that have a recorded voice are used.
+function spellFewer() { const Y = window.SU_SPELL_IDX.a, S = window.SU_SPELL, ok = t => !(t.i + " Let me spell that for you." in Y); if (S.talks.every(ok)) return; S.talks = S.talks.filter(ok); $("#voiceNote").textContent = ""; if (!SP2.answered && !SP2.i) spellStart(true); }
 function spellPlay(only) {
   if (SP2.done) return; SP2.played = true;
   const t = SP2.list[SP2.i];
-  if (SP2.mode === "letters") return say("[" + t.a + "]", $("#sPlay"));
+  if (t.set) return say("[" + t.a + "]", $("#sPlay"));
   const talk = only === true ? [] : [{ t: t.q, v: "b" }, { t: t.i + " Let me spell that for you.", v: "a" }], parts = talk.concat(letterParts(t.a, "a"), suffixPart(t));
   sayAll(parts, only === true ? $("#sOnly") : $("#sPlay"), { gap: 230, onPart: i => $$("#sCard2 .bub").forEach((b, k) => b.classList.toggle("on", talk.length ? (k === 0 ? i === 0 : i > 0) : k === 1)), onDone: () => $$("#sCard2 .bub").forEach(b => b.classList.remove("on")) });
 }
-function spellBar() { $("#spellBar").innerHTML = segHTML("sMode", [["talk", "Let me spell that"], ["letters", "Tricky letters"]], SP2.mode); $$("#sMode button").forEach(b => b.onclick = () => { SP2.mode = b.dataset.v; store.set("spell-mode", SP2.mode); fx.click(); spellBar(); spellStart(true); }); }
 function spellRender(auto) {
   const c = $("#sCard2");
   if (SP2.done) { store.set("spell-best", String(Math.max(getInt("spell-best", 0), Math.round(SP2.score / SP2.list.length * 100)))); c.innerHTML = doneHTML(SP2.score, SP2.list.length, "", "sAgain"); $("#sAgain").onclick = () => { fx.click(); spellStart(true); }; return; }
   const t = SP2.list[SP2.i];
-  if (SP2.mode === "letters") {
-    c.innerHTML = progressHTML(SP2.i, SP2.list.length, "Letter") + '<div class="lead-row"><button class="bigplay" type="button" id="sPlay" aria-label="Play the letter">' + SPK + '</button><p class="cloze">Which letter do you hear?</p></div><div class="numopts" id="sOpts">' + t.set.map(l => '<button class="opt" type="button" data-v="' + l + '"><span class="w">' + l + '</span></button>').join("") + '</div><div id="sRes"></div>';
+  const pt = partHTML(t.set ? 1 : 0, 2, window.SU_SPELL.parts[t.set ? 1 : 0]);
+  if (t.set) {
+    c.innerHTML = progressHTML(SP2.i, SP2.list.length, "Question") + pt + '<div class="lead-row"><button class="bigplay" type="button" id="sPlay" aria-label="Play the letter">' + SPK + '</button><p class="cloze">Which letter do you hear?</p></div><div class="numopts" id="sOpts">' + t.set.map(l => '<button class="opt" type="button" data-v="' + l + '"><span class="w">' + l + '</span></button>').join("") + '</div><div id="sRes"></div>';
     $("#sPlay").onclick = spellPlay; $$("#sOpts .opt").forEach(b => b.onclick = () => letterAnswer(b.dataset.v));
   } else {
-    c.innerHTML = progressHTML(SP2.i, SP2.list.length, "Conversation") + '<p class="m0"><b>' + esc(t.ctx) + '</b></p><div class="lead-row"><button class="bigplay" type="button" id="sPlay" aria-label="Play the conversation">' + SPK + '</button><div class="talk" style="flex:1"><div class="bub" id="bubA"><small>Speaker A</small><span>Listen to the question</span></div><div class="bub b" id="bubB"><small>Speaker B</small><span>“… Let me spell that for you.”</span></div></div></div>' +
+    c.innerHTML = progressHTML(SP2.i, SP2.list.length, "Question") + pt + '<p class="m0"><b>' + esc(t.ctx) + '</b></p><div class="lead-row"><button class="bigplay" type="button" id="sPlay" aria-label="Play the conversation">' + SPK + '</button><div class="talk" style="flex:1"><div class="bub" id="bubA"><small>Speaker A</small><span>Listen to the question</span></div><div class="bub b" id="bubB"><small>Speaker B</small><span>“… Let me spell that for you.”</span></div></div></div>' +
       '<form class="ansform" id="sForm"><input id="sIn" type="text" aria-label="Type what you hear" placeholder="Type what you hear" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' + (t.x ? '<span class="sfx">' + esc(t.x) + "</span>" : "") + '<button class="btn primary big" type="submit">Check</button><button class="btn" type="button" id="sOnly">' + SPK + 'Spelling only</button></form><div id="sRes"></div>';
     $("#sPlay").onclick = () => spellPlay(); $("#sOnly").onclick = () => spellPlay(true);
     $("#sForm").onsubmit = e => { e.preventDefault(); if (!SP2.answered && $("#sIn").value.trim()) talkAnswer($("#sIn").value); else if (SP2.answered) spellNext(); };
@@ -4956,7 +5080,7 @@ function alignLetters(ans, typ) {
   return out;
 }
 function talkAnswer(val) {
-  const t = SP2.list[SP2.i]; let v = val.trim().replace(/\s+/g, "").replace(/İ/g, "i").replace(/ı/g, "i"); if (t.x && v.toLowerCase().endsWith(t.x)) v = v.slice(0, -t.x.length);
+  const t = SP2.list[SP2.i]; markSeen("spell-seen", t.a); let v = val.trim().replace(/\s+/g, "").replace(/İ/g, "i").replace(/ı/g, "i"); if (t.x && v.toLowerCase().endsWith(t.x)) v = v.slice(0, -t.x.length);
   const ok = v.toLowerCase() === t.a.toLowerCase(); SP2.answered = true; if (ok) { SP2.score++; fx.good(); } else fx.bad();
   $("#bubA span").textContent = t.q; $("#bubB span").textContent = t.i + " Let me spell that for you: " + t.a + (t.x || ""); $("#sIn").readOnly = true;
   $("#sRes").innerHTML = '<div class="msg ' + (ok ? "ok" : "no") + '"><div class="verdict">' + (ok ? "Correct! Every letter." : "Almost. Check the red letters.") + '</div><div class="lets">' + alignLetters(t.a, v).map(x => { const add = x.extra ? '<button type="button" class="x" disabled>' + esc(x.extra) + "<small>extra</small></button>" : ""; if (!x.c) return add; const L = x.c.toUpperCase(), key = x.c === "." ? "[dot]" : x.c === "_" ? "[underscore]" : "[" + L + "]"; return add + '<button type="button" class="' + (x.ok ? "" : "x") + '" data-say="' + esc(key) + '" aria-label="Hear ' + esc(x.c) + '">' + esc(x.c) + (x.ok ? "" : "<small>" + (x.typed ? "you: " + esc(x.typed) : "missing") + "</small>") + "</button>"; }).join("") + "</div>" + (ok ? "" : "<p class='m0'>You typed <b>" + esc(v) + "</b>. Tap a letter to hear its name.</p>") + "<p class='m0'>" + esc(t.trap) + "</p>" + nextBtn() + "</div>";
@@ -5241,7 +5365,7 @@ function applyRoute() {
   if (key !== "schwa/learn") reelStop();
   MODS.forEach(x => { $("#mod-" + x).hidden = x !== m; });
   const tb = TABS.find(t => t[0] === m); $("#menuBtn").innerHTML = badge(tb) + "<span>" + tb[1] + "</span><em>All activities</em>"; menuOpen(false);
-  idxReady.then(() => { const p = { ed: "ed", s: "s", pairs: "pairs", homophones: "homophones", stress: "stress", rhymes: "rhymes", silent: "silent", schwa: "schwa", say: "sayit", numbers: "numbers", spelling: "spelling" }[m]; if (p) (m === "spelling" ? ["a", "b"] : ["a"]).forEach(v => pack(v, p).catch(() => {})); });
+  idxReady.then(() => { const p = { ed: "ed", s: "s", pairs: "pairs", homophones: "homophones", stress: "stress", rhymes: "rhymes", silent: "silent", schwa: "schwa", say: "sayit", numbers: "numbers", spelling: "spelling" }[m]; if (p) (m === "spelling" ? ["a", "b"] : ["a"]).forEach(v => pack(v, p).catch(() => {})); if (m === "spelling") pack("a", "spelling-more").catch(spellFewer); });
   $$("#mainTabs button").forEach(b => { const on = b.dataset.mod === m; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
   ED_SUBS.forEach(x => { $("#ed-view-" + x).hidden = x !== route.s; });
   $$("#edTabs button").forEach(b => { const on = b.dataset.sub === route.s; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
@@ -5367,7 +5491,7 @@ $("#swIntro").textContent = "The most common sound in English: a short, lazy \"u
 swRenderIntro();
 swSeg(); swStart("words", false); swStart("phrases", false);
 $$("details.howto [data-say]").forEach(b => b.insertAdjacentHTML("afterbegin", SPK));
-numBar(); numStart(false); spellBar(); spellStart(false);
+numBar(); numStart(false); spellStart(false);
 if (Date.now() - getInt("mic-ask", 0) < 90000) { SI.i = getInt("say-i", 0); store.set("mic-ask", "0"); location.hash = "say"; }   // back from the microphone question
 siRender();
 applyRoute();
